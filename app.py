@@ -475,22 +475,59 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ================= NAVIGATION =================
+
+# ================= PROFESSIONAL NAVIGATION =================
 
 if "current_page" not in st.session_state:
     st.session_state.current_page = "Home"
 
-pages = ["Home", "Resume Analyzer", "About", "Contact"]
 
-selected_page = st.radio(
-    "Navigation",
-    pages,
-    horizontal=True,
-    label_visibility="collapsed",
-    key="current_page"
-)
+def change_page(page):
+    st.session_state.current_page = page
+
+
+nav1, nav2, nav3, nav4 = st.columns(4)
+
+with nav1:
+    st.button(
+        "Home",
+        key="nav_home",
+        use_container_width=True,
+        on_click=change_page,
+        args=("Home",)
+    )
+
+with nav2:
+    st.button(
+        "Resume Analyzer",
+        key="nav_analyzer",
+        use_container_width=True,
+        on_click=change_page,
+        args=("Resume Analyzer",)
+    )
+
+with nav3:
+    st.button(
+        "About",
+        key="nav_about",
+        use_container_width=True,
+        on_click=change_page,
+        args=("About",)
+    )
+
+with nav4:
+    st.button(
+        "Contact",
+        key="nav_contact",
+        use_container_width=True,
+        on_click=change_page,
+        args=("Contact",)
+    )
+
+selected_page = st.session_state.current_page
 
 st.divider()
+
 
 
 # ================= HOME PAGE =================
