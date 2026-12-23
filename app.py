@@ -6,6 +6,7 @@ import re
 import io
 from pathlib import Path
 from pypdf import PdfReader
+from docx import Document
 from huggingface_hub import hf_hub_download
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -78,6 +79,34 @@ html, body, [class*="css"] {
 
 .brand span {
     color: var(--teal);
+}
+.brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-mark {
+    width: 49px;
+    height: 49px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #10283F, #218C89);
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    box-shadow: 0 5px 14px rgba(16,40,63,0.18);
+}
+
+.brand-tagline {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #718096;
+    font-weight: 700;
+    margin-top: 3px;
 }
 
 /* HERO */
@@ -341,6 +370,45 @@ hr {
         padding: 15px;
     }
 }
+/* PREMIUM BRANDING */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1.3px;
+    color: #10283F;
+}
+
+.brand span {
+    color: #218C89;
+}
+
+.brand-tagline {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #718096;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* NAVIGATION TEXT FIX */
+
+.stButton > button {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.stButton > button p {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:hover {
+    background: #176E70 !important;
+    color: #FFFFFF !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -470,10 +538,15 @@ def compare_skills(resume, job):
 
 st.markdown("""
 <div class="navbar">
-    <div class="brand">SmartHire <span>AI</span></div>
+    <div class="brand-wrap">
+        <div class="brand-mark">SH</div>
+        <div>
+            <div class="brand">SmartHire <span>AI</span></div>
+            <div class="brand-tagline">CAREER INTELLIGENCE</div>
+        </div>
+    </div>
 </div>
 """, unsafe_allow_html=True)
-
 
 
 # ================= PROFESSIONAL NAVIGATION =================
@@ -534,16 +607,99 @@ st.divider()
 
 if selected_page == "Home":
 
-    st.markdown("""
-    <div class="hero">
-        <h1>Smarter Hiring.<br>Better Careers.</h1>
-        <p>
-        A professional resume analysis platform that helps
-        compare candidate profiles with job requirements,
-        review relevant skills and explore resume relevance.
+    hero_left, hero_right = st.columns([1.25, 0.85], gap="large")
+
+    with hero_left:
+        st.markdown("""
+        <div style="padding:55px 10px 35px 5px;">
+            <div style="
+                color:#218C89;
+                font-size:12px;
+                font-weight:800;
+                letter-spacing:3px;
+                margin-bottom:18px;">
+                CAREER INTELLIGENCE PLATFORM
+            </div>
+
+            <h1 style="
+                color:#10283F;
+                font-size:clamp(38px, 4.5vw, 58px);
+                line-height:1.12;
+                font-weight:800;
+                letter-spacing:-2px;">
+                Smarter Hiring.<br>
+                <span style="color:#218C89;">Better Careers.</span>
+            </h1>
+
+            <p style="
+                color:#62758A;
+                font-size:16px;
+                line-height:1.9;
+                max-width:560px;
+                margin-top:22px;">
+                A professional resume analysis platform designed
+                to evaluate CV relevance, compare skills and
+                explore candidate profiles through text similarity.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        if st.button(
+            "Explore Resume Analyzer",
+            key="home_analyzer_button",
+            use_container_width=False
+        ):
+            st.session_state.current_page = "Resume Analyzer"
+            st.rerun()
+
+        st.markdown("""
+        <p style="
+            color:#8291A1;
+            font-size:12px;
+            margin-top:18px;">
+            Resume Evaluation &nbsp; | &nbsp;
+            Skills Comparison &nbsp; | &nbsp;
+            Candidate Matching
         </p>
-    </div>
-    """, unsafe_allow_html=True)
+        """, unsafe_allow_html=True)
+
+    with hero_right:
+        st.markdown("""
+        <div style="
+            min-height:390px;
+            border-radius:22px;
+            background:
+            linear-gradient(145deg,#E7F0F1,#DCE8ED);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:25px;
+            margin-top:30px;
+            text-align:center;">
+            <div>
+                <div style="
+                    font-size:70px;
+                    font-weight:800;
+                    letter-spacing:-5px;
+                    color:#218C89;">
+                    SH
+                </div>
+                <div style="
+                    color:#10283F;
+                    font-size:21px;
+                    font-weight:800;">
+                    SmartHire AI
+                </div>
+                <div style="
+                    color:#718096;
+                    font-size:12px;
+                    letter-spacing:2px;
+                    margin-top:8px;">
+                    CAREER INTELLIGENCE
+                </div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
     st.markdown(
         '<div class="section-heading">Platform Overview</div>',
@@ -599,7 +755,7 @@ if selected_page == "Home":
         st.markdown("""
         <div class="info-card">
             <h3>Resume Evaluation</h3>
-            <p>Upload a CV and examine its relevance to a selected job description.</p>
+            <p>Review resume relevance against a selected job description.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -607,7 +763,7 @@ if selected_page == "Home":
         st.markdown("""
         <div class="info-card">
             <h3>Skills Comparison</h3>
-            <p>Review relevant skills found in a resume and skills to consider developing.</p>
+            <p>Identify listed skills that match job requirements and those to review.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -615,22 +771,20 @@ if selected_page == "Home":
         st.markdown("""
         <div class="info-card">
             <h3>Candidate Matching</h3>
-            <p>Compare resume text with records in the project dataset using similarity scores.</p>
+            <p>Explore similar resume records using TF-IDF and cosine similarity.</p>
         </div>
         """, unsafe_allow_html=True)
 
     st.markdown("""
     <div class="photo-banner">
         <h2>Make Every Resume Count</h2>
-        <p>Explore a more organized approach to resume evaluation.</p>
+        <p>Bring more structure and clarity to resume evaluation.</p>
     </div>
     """, unsafe_allow_html=True)
 
     if not project_ready:
         st.error("The dataset or model files could not be loaded.")
         st.code(project_error)
-
-
 # ================= RESUME ANALYZER =================
 
 elif selected_page == "Resume Analyzer":
