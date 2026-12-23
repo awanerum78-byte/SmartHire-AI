@@ -18,210 +18,332 @@ st.set_page_config(
 )
 
 HF_REPO_ID = "ErumAwan/SmartHire-AI-Data"
-# ================= PROFESSIONAL CSS =================
+
+# ================= PREMIUM PROFESSIONAL CSS =================
 
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #10283F;
+    --navy-light: #193B56;
+    --teal: #218C89;
+    --teal-dark: #176E70;
+    --white: #FFFFFF;
+    --muted: #718096;
+    --border: #E4EAF0;
+    --background: #F5F7FA;
+}
 
 html, body, [class*="css"] {
     font-family: 'Inter', sans-serif;
 }
 
 .stApp {
-    background: #F4F7FA;
-    color: #193751;
+    background: var(--background);
+    color: var(--navy);
 }
 
 .main .block-container {
-    max-width: 1250px;
-    padding-top: 1.5rem;
-    padding-bottom: 3rem;
+    max-width: 1320px;
+    padding: 1.6rem 2rem 3rem;
 }
 
 [data-testid="stHeader"] {
     background: transparent;
 }
 
+[data-testid="stToolbar"] {
+    right: 1rem;
+}
+
+/* NAVIGATION */
+
 .navbar {
-    background: rgba(255,255,255,0.92);
-    border: 1px solid #E3EAF0;
-    border-radius: 14px;
-    padding: 18px 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 18px rgba(20,43,67,0.05);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 19px 26px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 28px rgba(16,40,63,0.06);
 }
 
 .brand {
-    font-size: 27px;
+    color: var(--navy);
+    font-size: 29px;
     font-weight: 800;
-    color: #193751;
-    letter-spacing: -1px;
+    letter-spacing: -1.2px;
 }
 
 .brand span {
-    color: #218C89;
+    color: var(--teal);
 }
 
+/* HERO */
+
 .hero {
-    min-height: 410px;
+    min-height: 440px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 55px;
-    border-radius: 22px;
+    padding: 65px;
+    border-radius: 23px;
     overflow: hidden;
     background:
-      linear-gradient(90deg,
-      rgba(17,39,62,0.94),
-      rgba(17,39,62,0.68),
-      rgba(17,39,62,0.30)),
-      url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=90");
+        linear-gradient(90deg,
+        rgba(9,28,46,0.96) 0%,
+        rgba(14,43,65,0.84) 55%,
+        rgba(14,43,65,0.36) 100%),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1900&q=90");
     background-size: cover;
     background-position: center;
-    margin-bottom: 35px;
+    margin-bottom: 38px;
+    box-shadow: 0 18px 45px rgba(16,40,63,0.15);
 }
 
 .hero h1 {
     color: white !important;
-    font-size: clamp(32px, 5vw, 53px);
+    font-size: clamp(36px, 5vw, 57px);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 1.13;
     max-width: 720px;
+    letter-spacing: -1.8px;
 }
 
 .hero p {
-    color: #EDF4F8 !important;
+    color: #E6EEF5 !important;
     font-size: 17px;
-    line-height: 1.8;
+    line-height: 1.9;
     max-width: 650px;
 }
 
+/* IMAGE BANNER */
+
 .photo-banner {
-    padding: 42px;
-    min-height: 245px;
-    border-radius: 19px;
+    padding: 48px;
+    min-height: 250px;
+    border-radius: 21px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     background:
-      linear-gradient(90deg,
-      rgba(18,44,68,0.92),
-      rgba(18,44,68,0.55)),
-      url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=85");
+        linear-gradient(90deg,
+        rgba(10,32,51,0.95),
+        rgba(15,52,73,0.72)),
+        url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1700&q=90");
     background-size: cover;
     background-position: center;
-    margin: 25px 0;
+    margin: 28px 0;
+    box-shadow: 0 12px 32px rgba(16,40,63,0.12);
 }
 
 .photo-banner h2 {
     color: white !important;
-    font-size: 29px;
+    font-size: 30px;
+    font-weight: 750;
 }
 
 .photo-banner p {
-    color: #E5EEF5 !important;
+    color: #E5EDF4 !important;
     font-size: 15px;
-    line-height: 1.7;
+    line-height: 1.8;
+    max-width: 700px;
 }
+
+/* SECTION HEADINGS */
 
 .section-heading {
-    color: #193751;
+    color: var(--navy);
     font-size: 27px;
     font-weight: 750;
-    margin: 30px 0 17px;
+    margin: 34px 0 20px;
+    letter-spacing: -0.6px;
 }
 
+/* STATISTICS */
+
 .stat-card {
-    background: rgba(255,255,255,0.93);
-    border: 1px solid #E2EAF0;
-    border-radius: 16px;
-    padding: 25px;
-    min-height: 130px;
-    box-shadow: 0 5px 20px rgba(20,43,67,0.05);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 27px;
+    min-height: 140px;
+    box-shadow: 0 7px 24px rgba(16,40,63,0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(16,40,63,0.09);
 }
 
 .stat-label {
-    color: #758397;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
 }
 
 .stat-value {
-    color: #193751;
-    font-size: 30px;
+    color: var(--navy);
+    font-size: 32px;
     font-weight: 800;
-    margin-top: 10px;
+    margin-top: 13px;
 }
 
+/* FEATURE CARDS */
+
 .info-card {
-    background: rgba(255,255,255,0.88);
-    border: 1px solid #E2EAF0;
-    border-radius: 16px;
-    padding: 25px;
-    min-height: 175px;
-    box-shadow: 0 5px 18px rgba(20,43,67,0.04);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 27px;
+    min-height: 185px;
+    box-shadow: 0 7px 24px rgba(16,40,63,0.04);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    border-color: #A9D4D0;
 }
 
 .info-card h3 {
-    color: #193751;
+    color: var(--navy);
     font-size: 19px;
+    font-weight: 700;
 }
 
 .info-card p {
-    color: #64748B;
-    line-height: 1.7;
+    color: #68798C;
+    line-height: 1.8;
     font-size: 14px;
 }
 
-.stButton > button {
-    background: #218C89;
+/* BUTTONS */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background: var(--teal);
     color: white;
-    border: none;
+    border: 1px solid var(--teal);
     border-radius: 10px;
-    padding: 12px 23px;
+    min-height: 45px;
+    padding: 10px 23px;
     font-weight: 650;
+    transition: all 0.2s ease;
 }
 
-.stButton > button:hover {
-    background: #176E70;
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: var(--teal-dark);
+    border-color: var(--teal-dark);
     color: white;
+    box-shadow: 0 6px 17px rgba(33,140,137,0.2);
 }
 
-.stTextInput input, .stTextArea textarea {
-    border-radius: 9px;
+/* INPUTS */
+
+.stTextInput input,
+.stTextArea textarea {
+    border-radius: 10px;
     border: 1px solid #DCE5EC;
+    background: white;
+    color: var(--navy);
 }
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px rgba(33,140,137,0.10);
+}
+
+/* FILE UPLOAD */
 
 [data-testid="stFileUploader"] {
-    background: rgba(255,255,255,0.85);
-    border: 1px dashed #9EB9C8;
-    border-radius: 14px;
-    padding: 15px;
+    background: white;
+    border: 1px dashed #91B8C3;
+    border-radius: 15px;
+    padding: 19px;
 }
+
+/* METRICS */
 
 div[data-testid="stMetric"] {
     background: white;
-    border: 1px solid #E2EAF0;
-    border-radius: 13px;
-    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 21px;
+    box-shadow: 0 5px 18px rgba(16,40,63,0.04);
 }
 
-h1, h2, h3 {
-    color: #193751;
+/* DATAFRAME */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
 }
+
+/* TEXT */
+
+h1, h2, h3, h4 {
+    color: var(--navy);
+    font-weight: 750;
+}
+
+p, label {
+    color: #53677C;
+}
+
+.stCaption {
+    color: var(--muted);
+}
+
+/* FOOTER */
 
 .footer {
     text-align: center;
-    color: #78889A;
+    color: #8291A1;
     font-size: 13px;
-    padding: 30px 0 10px;
+    line-height: 1.9;
+    padding: 32px 0 12px;
 }
 
+/* DIVIDERS */
+
 hr {
-    border-color: #E2EAF0;
+    border-color: var(--border);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .main .block-container {
+        padding: 1rem 1rem 2rem;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 28px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .photo-banner {
+        padding: 28px;
+    }
+
+    .navbar {
+        padding: 15px;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # ================= LOAD PROJECT DATA =================
