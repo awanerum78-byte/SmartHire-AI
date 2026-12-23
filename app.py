@@ -6,7 +6,7 @@ import re
 import io
 from pathlib import Path
 from pypdf import PdfReader
-from docx import Document
+from huggingface_hub import hf_hub_download
 from sklearn.metrics.pairwise import cosine_similarity
 
 # ================= PAGE SETTINGS =================
@@ -17,12 +17,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-BASE_DIR = Path(__file__).resolve().parent
-
-DATA_FILE = BASE_DIR / "SmartHire_Cleaned_Dataset.csv"
-VECTORIZER_FILE = BASE_DIR / "SmartHire_TFIDF_Vectorizer.pkl"
-MATRIX_FILE = BASE_DIR / "SmartHire_TFIDF_Matrix.pkl"
-
+HF_REPO_ID = "ErumAwan/SmartHire-AI-Data"
 # ================= PROFESSIONAL CSS =================
 
 st.markdown("""
@@ -233,23 +228,40 @@ hr {
 
 @st.cache_resource
 def load_project():
-    for file in [DATA_FILE, VECTORIZER_FILE, MATRIX_FILE]:
-        if not file.exists():
-            raise FileNotFoundError(
-                f"Missing project file: {file.name}"
-            )
+    if "HF_TOKEN" not in st.secrets:
+        raise RuntimeError("HF_TOKEN is missing from Streamlit Secrets.")
 
-    data = pd.read_csv(DATA_FILE)
-    vectorizer = joblib.load(VECTORIZER_FILE)
-    matrix = joblib.load(MATRIX_FILE)
+    token = st.secrets["HF_TOKEN"]
+
+    data_file = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename="SmartHire_Cleaned_Dataset.csv",
+        repo_type="model",
+        token=token
+    )
+
+    vectorizer_file = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename="SmartHire_TFIDF_Vectorizer.pkl",
+        repo_type="model",
+        token=token
+    )
+
+    matrix_file = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename="SmartHire_TFIDF_Matrix.pkl",
+        repo_type="model",
+        token=token
+    )
+
+    data = pd.read_csv(data_file)
+    vectorizer = joblib.load(vectorizer_file)
+    matrix = joblib.load(matrix_file)
 
     if len(data) != matrix.shape[0]:
-        raise ValueError(
-            "Dataset rows and TF-IDF matrix rows do not match."
-        )
+        raise ValueError("Dataset and matrix size do not match.")
 
     return data, vectorizer, matrix
-
 
 try:
     df, vectorizer, tfidf_matrix = load_project()
