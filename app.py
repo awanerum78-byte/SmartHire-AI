@@ -151,13 +151,29 @@ st.markdown(
         border-radius: 20px; overflow: hidden; background: white;
         border: 1px solid var(--line); height: 100%;
     }
-    .photo-card img { width: 100%; height: 175px; object-fit: cover; display: block; }
-    .photo-card-copy { padding: 18px; }
-    .hero-photo {
-        width: 100%; height: 405px; object-fit: cover;
-        border-radius: 24px; display: block;
-        box-shadow: 0 24px 50px rgba(16,45,40,.16);
+    .photo-card img {
+        width: 100%; height: 190px; object-fit: cover;
+        object-position: center center; display: block;
     }
+    .photo-card-copy { padding: 18px; }
+    .image-frame {
+        width: 100%; overflow: hidden; border-radius: 24px;
+        background: #E8EDE5; border: 1px solid var(--line);
+        aspect-ratio: 4 / 3;
+    }
+    .hero-photo {
+        width: 100%; height: 100%; min-height: 280px;
+        max-height: 430px; object-fit: cover;
+        object-position: center center; display: block;
+        border-radius: 24px;
+        box-shadow: 0 24px 50px rgba(16,45,40,.12);
+    }
+    .content-photo {
+        width: 100%; height: 260px; object-fit: cover;
+        object-position: center center; display: block;
+        border-radius: 20px; border: 1px solid var(--line);
+    }
+    [data-testid="stImage"] img { object-fit: cover; object-position: center; }
     .hero-stamp {
         display: inline-block; background: var(--lime); color: var(--forest-deep);
         border-radius: 30px; padding: 8px 13px; font-size: 10px;
@@ -215,7 +231,9 @@ st.markdown(
     hr { border-color: #DFE6DC !important; }
     @media (max-width: 900px) {
         .main .block-container { padding: 1rem 1rem 2rem; }
-        .hero-photo { height: 280px; margin-top: 18px; }
+        .hero-photo { min-height: 230px; max-height: 300px; margin-top: 18px; }
+        .image-frame { aspect-ratio: 5 / 4; }
+        .content-photo { height: 220px; }
         .page-heading { letter-spacing: -1.8px; }
     }
     </style>
@@ -310,6 +328,64 @@ def footer():
         unsafe_allow_html=True,
     )
 
+# ------------------------- PUBLIC HEADER + GLOBAL SEARCH -------------------------
+def set_public_page(destination):
+    st.session_state.page = destination
+    st.session_state.main_navigation = destination
+
+
+def search_public_site():
+    query = st.session_state.get("public_search", "").strip().lower()
+    destinations = [
+        (("home", "overview", "dataset", "cv records", "categories", "tf-idf"), "Overview"),
+        (("resume", "upload", "job description", "skills", "matching", "candidate"), "Resume Studio"),
+        (("how it works", "workflow", "cosine", "vectorizer", "preprocessing", "model"), "How It Works"),
+        (("about", "project", "technology", "contact", "feedback"), "Project Details"),
+    ]
+    destination = next((page_name for terms, page_name in destinations
+                        if any(term in query for term in terms)), None)
+    if destination:
+        set_public_page(destination)
+        st.session_state.public_search_message = ""
+    elif query:
+        st.session_state.public_search_message = (
+            "No matching section found. Try Home, Resume, Skills, Dataset, How It Works or Contact."
+        )
+
+header_brand, nav_home, nav_about, nav_contact, search_area = st.columns(
+    [2.3, 0.85, 0.85, 0.95, 3.4], gap="small", vertical_alignment="center"
+)
+with header_brand:
+    st.markdown(
+        '<div style="padding:8px 0 12px;font:800 21px Manrope;color:#102D28">'
+        'SmartHire <span style="color:#789B5D">AI</span></div>',
+        unsafe_allow_html=True,
+    )
+with nav_home:
+    st.button("Home", key="public_home", use_container_width=True,
+              on_click=set_public_page, args=("Overview",))
+with nav_about:
+    st.button("About", key="public_about", use_container_width=True,
+              on_click=set_public_page, args=("Project Details",))
+with nav_contact:
+    st.button("Contact", key="public_contact", use_container_width=True,
+              on_click=set_public_page, args=("Project Details",))
+with search_area:
+    with st.form("public_global_search", clear_on_submit=False):
+        search_input_col, search_button_col = st.columns([5, 1], gap="small")
+        with search_input_col:
+            st.text_input(
+                "Search the public website",
+                placeholder="Search jobs, skills, dataset, workflow...",
+                label_visibility="collapsed", key="public_search",
+            )
+        with search_button_col:
+            st.form_submit_button("Search", use_container_width=True, on_click=search_public_site)
+if st.session_state.get("public_search_message"):
+    st.info(st.session_state.public_search_message)
+st.markdown('<div style="height:1px;background:#E1E7DF;margin:2px 0 18px"></div>',
+            unsafe_allow_html=True)
+
 # ------------------------- SIDEBAR NAVIGATION -------------------------
 with st.sidebar:
     st.markdown(
@@ -321,6 +397,8 @@ with st.sidebar:
     st.markdown('<div class="side-label">WORKSPACE</div>', unsafe_allow_html=True)
     if "page" not in st.session_state:
         st.session_state.page = "Overview"
+    if st.session_state.get("main_navigation") in ["Overview", "Resume Studio", "How It Works", "Project Details"]:
+        st.session_state.page = st.session_state.main_navigation
     page = st.radio(
         "Main navigation",
         ["Overview", "Resume Studio", "How It Works", "Project Details"],
@@ -364,7 +442,8 @@ if page == "Overview":
         )
     with hero_right:
         st.markdown(
-            f'<img class="hero-photo" src="{HERO_IMAGE}" alt="Professionals collaborating in a modern workplace">',
+            f'<div class="image-frame"><img class="hero-photo" src="{HERO_IMAGE}" '
+            'alt="Professionals collaborating in a modern workplace"></div>',
             unsafe_allow_html=True,
         )
 
@@ -564,8 +643,9 @@ elif page == "How It Works":
         unsafe_allow_html=True,
     )
     st.markdown(
-        f'<img class="hero-photo" style="height:300px;margin-top:22px" src="{ANALYSIS_IMAGE}" '
-        'alt="Team reviewing information together">',
+        f'<div class="image-frame" style="margin-top:22px;aspect-ratio:16/7;max-height:320px">'
+        f'<img class="hero-photo" style="min-height:0;max-height:none" src="{ANALYSIS_IMAGE}" '
+        'alt="Team reviewing information together"></div>',
         unsafe_allow_html=True,
     )
     method_items = [
@@ -597,7 +677,7 @@ elif page == "How It Works":
 
 # ------------------------- PROJECT DETAILS -------------------------
 elif page == "Project Details":
-    st.markdown('<div class="eyebrow">PROJECT INFORMATION / 03</div>', unsafe_allow_html=True)
+    st.markdown('<div class="eyebrow">ABOUT SMART HIRE AI / PROJECT INFORMATION</div>', unsafe_allow_html=True)
     st.markdown('<div class="page-heading">Built for clearer <span style="color:#789B5D">decisions.</span></div>', unsafe_allow_html=True)
     st.markdown(
         '<p class="page-lead">SmartHire AI is an academic machine-learning project focused on '
@@ -616,8 +696,9 @@ elif page == "Project Details":
         )
     with detail_right:
         st.markdown(
-            f'<img class="hero-photo" style="height:230px" src="{ABOUT_IMAGE}" '
-            'alt="Modern collaborative office">',
+            f'<div class="image-frame" style="aspect-ratio:5/4">'
+            f'<img class="hero-photo" style="min-height:0;max-height:none" src="{ABOUT_IMAGE}" '
+            'alt="Modern collaborative office"></div>',
             unsafe_allow_html=True,
         )
     section_heading("TECHNOLOGY", "Application components")
