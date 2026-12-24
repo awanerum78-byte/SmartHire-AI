@@ -609,59 +609,28 @@ if selected_page == "Home":
 
     hero_left, hero_right = st.columns([1.25, 0.85], gap="large")
 
-    with hero_left:
-        st.markdown("""
-        <div style="padding:55px 10px 35px 5px;">
-            <div style="
-                color:#218C89;
-                font-size:12px;
-                font-weight:800;
-                letter-spacing:3px;
-                margin-bottom:18px;">
-                CAREER INTELLIGENCE PLATFORM
-            </div>
+   
+        with hero_left:
+        st.markdown("""<div style="padding:45px 10px 30px 5px;">
+<div style="color:#218C89;font-size:12px;font-weight:800;letter-spacing:3px;margin-bottom:18px;">
+CAREER INTELLIGENCE PLATFORM
+</div>
+<h1 style="color:#10283F;font-size:clamp(38px,4.5vw,58px);line-height:1.12;font-weight:800;letter-spacing:-2px;">
+Smarter Hiring.<br>
+<span style="color:#218C89;">Better Careers.</span>
+</h1>
+<p style="color:#62758A;font-size:16px;line-height:1.9;max-width:560px;margin-top:22px;">
+A professional resume analysis platform designed to evaluate CV relevance, compare skills and explore candidate profiles through text similarity.
+</p>
+</div>""", unsafe_allow_html=True)
 
-            <h1 style="
-                color:#10283F;
-                font-size:clamp(38px, 4.5vw, 58px);
-                line-height:1.12;
-                font-weight:800;
-                letter-spacing:-2px;">
-                Smarter Hiring.<br>
-                <span style="color:#218C89;">Better Careers.</span>
-            </h1>
-
-            <p style="
-                color:#62758A;
-                font-size:16px;
-                line-height:1.9;
-                max-width:560px;
-                margin-top:22px;">
-                A professional resume analysis platform designed
-                to evaluate CV relevance, compare skills and
-                explore candidate profiles through text similarity.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-        if st.button(
-            "Explore Resume Analyzer",
-            key="home_analyzer_button",
-            use_container_width=False
-        ):
+        if st.button("Explore Resume Analyzer", key="home_analyzer_button"):
             st.session_state.current_page = "Resume Analyzer"
             st.rerun()
 
-        st.markdown("""
-        <p style="
-            color:#8291A1;
-            font-size:12px;
-            margin-top:18px;">
-            Resume Evaluation &nbsp; | &nbsp;
-            Skills Comparison &nbsp; | &nbsp;
-            Candidate Matching
-        </p>
-        """, unsafe_allow_html=True)
+        st.markdown("""<p style="color:#8291A1;font-size:12px;margin-top:18px;">
+Resume Evaluation &nbsp; | &nbsp; Skills Comparison &nbsp; | &nbsp; Candidate Matching
+</p>""", unsafe_allow_html=True)
     with hero_right:
         st.image(
             "professional_woman.png",
