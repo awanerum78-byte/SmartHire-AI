@@ -1,481 +1,459 @@
-
-import streamlit as st
-import pandas as pd
-import joblib
-import re
 import io
+import re
 from pathlib import Path
-from pypdf import PdfReader
+
+import joblib
+import pandas as pd
+import streamlit as st
 from docx import Document
 from huggingface_hub import hf_hub_download
+from pypdf import PdfReader
 from sklearn.metrics.pairwise import cosine_similarity
 
-# ================= PAGE SETTINGS =================
+
+# =========================================================
+# SMART HIRE AI | CAREER INTELLIGENCE
+# Complete Streamlit application
+# =========================================================
 
 st.set_page_config(
     page_title="SmartHire AI | Career Intelligence",
+    page_icon="SH",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="collapsed",
 )
 
 HF_REPO_ID = "ErumAwan/SmartHire-AI-Data"
+DATA_FILE = "SmartHire_Cleaned_Dataset.csv"
+VECTORIZER_FILE = "SmartHire_TFIDF_Vectorizer.pkl"
+MATRIX_FILE = "SmartHire_TFIDF_Matrix.pkl"
+HERO_IMAGE = Path(__file__).parent / "professional_woman.png"
 
-# ================= PREMIUM PROFESSIONAL CSS =================
 
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+# =========================================================
+# DESIGN SYSTEM
+# =========================================================
 
-:root {
-    --navy: #10283F;
-    --navy-light: #193B56;
-    --teal: #218C89;
-    --teal-dark: #176E70;
-    --white: #FFFFFF;
-    --muted: #718096;
-    --border: #E4EAF0;
-    --background: #F5F7FA;
-}
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 
-html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
-}
+    :root {
+        --navy: #10283F;
+        --navy-2: #183B55;
+        --teal: #218C89;
+        --teal-dark: #176E70;
+        --ink: #20364A;
+        --muted: #718096;
+        --line: #E5EBF0;
+        --surface: #FFFFFF;
+        --canvas: #F4F7F9;
+    }
 
-.stApp {
-    background: var(--background);
-    color: var(--navy);
-}
+    html, body, [class*="css"] {
+        font-family: 'DM Sans', sans-serif;
+    }
 
-.main .block-container {
-    max-width: 1320px;
-    padding: 1.6rem 2rem 3rem;
-}
+    .stApp {
+        background: var(--canvas);
+        color: var(--ink);
+    }
 
-[data-testid="stHeader"] {
-    background: transparent;
-}
+    [data-testid="stHeader"] {
+        background: rgba(244,247,249,0.92);
+    }
 
-[data-testid="stToolbar"] {
-    right: 1rem;
-}
-
-/* NAVIGATION */
-
-.navbar {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 19px 26px;
-    margin-bottom: 25px;
-    box-shadow: 0 8px 28px rgba(16,40,63,0.06);
-}
-
-.brand {
-    color: var(--navy);
-    font-size: 29px;
-    font-weight: 800;
-    letter-spacing: -1.2px;
-}
-
-.brand span {
-    color: var(--teal);
-}
-.brand-wrap {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.brand-mark {
-    width: 49px;
-    height: 49px;
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #10283F, #218C89);
-    color: #FFFFFF;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    box-shadow: 0 5px 14px rgba(16,40,63,0.18);
-}
-
-.brand-tagline {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #718096;
-    font-weight: 700;
-    margin-top: 3px;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 440px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 65px;
-    border-radius: 23px;
-    overflow: hidden;
-    background:
-        linear-gradient(90deg,
-        rgba(9,28,46,0.96) 0%,
-        rgba(14,43,65,0.84) 55%,
-        rgba(14,43,65,0.36) 100%),
-        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1900&q=90");
-    background-size: cover;
-    background-position: center;
-    margin-bottom: 38px;
-    box-shadow: 0 18px 45px rgba(16,40,63,0.15);
-}
-
-.hero h1 {
-    color: white !important;
-    font-size: clamp(36px, 5vw, 57px);
-    font-weight: 800;
-    line-height: 1.13;
-    max-width: 720px;
-    letter-spacing: -1.8px;
-}
-
-.hero p {
-    color: #E6EEF5 !important;
-    font-size: 17px;
-    line-height: 1.9;
-    max-width: 650px;
-}
-
-/* IMAGE BANNER */
-
-.photo-banner {
-    padding: 48px;
-    min-height: 250px;
-    border-radius: 21px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background:
-        linear-gradient(90deg,
-        rgba(10,32,51,0.95),
-        rgba(15,52,73,0.72)),
-        url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1700&q=90");
-    background-size: cover;
-    background-position: center;
-    margin: 28px 0;
-    box-shadow: 0 12px 32px rgba(16,40,63,0.12);
-}
-
-.photo-banner h2 {
-    color: white !important;
-    font-size: 30px;
-    font-weight: 750;
-}
-
-.photo-banner p {
-    color: #E5EDF4 !important;
-    font-size: 15px;
-    line-height: 1.8;
-    max-width: 700px;
-}
-
-/* SECTION HEADINGS */
-
-.section-heading {
-    color: var(--navy);
-    font-size: 27px;
-    font-weight: 750;
-    margin: 34px 0 20px;
-    letter-spacing: -0.6px;
-}
-
-/* STATISTICS */
-
-.stat-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    padding: 27px;
-    min-height: 140px;
-    box-shadow: 0 7px 24px rgba(16,40,63,0.045);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(16,40,63,0.09);
-}
-
-.stat-label {
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-}
-
-.stat-value {
-    color: var(--navy);
-    font-size: 32px;
-    font-weight: 800;
-    margin-top: 13px;
-}
-
-/* FEATURE CARDS */
-
-.info-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    padding: 27px;
-    min-height: 185px;
-    box-shadow: 0 7px 24px rgba(16,40,63,0.04);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.info-card:hover {
-    transform: translateY(-4px);
-    border-color: #A9D4D0;
-}
-
-.info-card h3 {
-    color: var(--navy);
-    font-size: 19px;
-    font-weight: 700;
-}
-
-.info-card p {
-    color: #68798C;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-/* BUTTONS */
-
-.stButton > button,
-.stFormSubmitButton > button {
-    background: var(--teal);
-    color: white;
-    border: 1px solid var(--teal);
-    border-radius: 10px;
-    min-height: 45px;
-    padding: 10px 23px;
-    font-weight: 650;
-    transition: all 0.2s ease;
-}
-
-.stButton > button:hover,
-.stFormSubmitButton > button:hover {
-    background: var(--teal-dark);
-    border-color: var(--teal-dark);
-    color: white;
-    box-shadow: 0 6px 17px rgba(33,140,137,0.2);
-}
-
-/* INPUTS */
-
-.stTextInput input,
-.stTextArea textarea {
-    border-radius: 10px;
-    border: 1px solid #DCE5EC;
-    background: white;
-    color: var(--navy);
-}
-
-.stTextInput input:focus,
-.stTextArea textarea:focus {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 2px rgba(33,140,137,0.10);
-}
-
-/* FILE UPLOAD */
-
-[data-testid="stFileUploader"] {
-    background: white;
-    border: 1px dashed #91B8C3;
-    border-radius: 15px;
-    padding: 19px;
-}
-
-/* METRICS */
-
-div[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 21px;
-    box-shadow: 0 5px 18px rgba(16,40,63,0.04);
-}
-
-/* DATAFRAME */
-
-[data-testid="stDataFrame"] {
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    overflow: hidden;
-}
-
-/* TEXT */
-
-h1, h2, h3, h4 {
-    color: var(--navy);
-    font-weight: 750;
-}
-
-p, label {
-    color: #53677C;
-}
-
-.stCaption {
-    color: var(--muted);
-}
-
-/* FOOTER */
-
-.footer {
-    text-align: center;
-    color: #8291A1;
-    font-size: 13px;
-    line-height: 1.9;
-    padding: 32px 0 12px;
-}
-
-/* DIVIDERS */
-
-hr {
-    border-color: var(--border);
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
     .main .block-container {
-        padding: 1rem 1rem 2rem;
+        max-width: 1280px;
+        padding: 1.5rem 2rem 3rem;
     }
 
-    .hero {
-        min-height: 350px;
-        padding: 28px;
+    h1, h2, h3, h4 {
+        font-family: 'Manrope', sans-serif;
+        color: var(--navy);
+        letter-spacing: -0.5px;
     }
 
-    .hero h1 {
-        font-size: 35px;
+    p, label, .stMarkdown {
+        color: #52677A;
     }
 
-    .photo-banner {
-        padding: 28px;
+    /* Brand header */
+    .brand-shell {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #FFFFFF;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px 22px;
+        margin-bottom: 16px;
+        box-shadow: 0 8px 28px rgba(16,40,63,0.045);
     }
 
-    .navbar {
+    .brand-symbol {
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #10283F, #218C89);
+        font-family: 'Manrope', sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: -1px;
+    }
+
+    .brand-name {
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: 25px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -1px;
+    }
+
+    .brand-name span {
+        color: var(--teal);
+    }
+
+    .brand-caption {
+        color: #8493A1;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 2.2px;
+        margin-top: 5px;
+    }
+
+    /* Navigation */
+    div[data-testid="stHorizontalBlock"] {
+        gap: 10px;
+    }
+
+    .stButton > button,
+    .stFormSubmitButton > button {
+        min-height: 43px;
+        border-radius: 10px;
+        border: 1px solid #DCE5EB;
+        background: #FFFFFF;
+        color: var(--navy) !important;
+        font-weight: 700;
+        transition: all 0.18s ease;
+    }
+
+    .stButton > button p,
+    .stFormSubmitButton > button p {
+        color: inherit !important;
+        font-weight: 700;
+    }
+
+    .stButton > button:hover,
+    .stFormSubmitButton > button:hover {
+        background: var(--teal) !important;
+        border-color: var(--teal) !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Main hero */
+    .eyebrow {
+        color: var(--teal);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
+        margin-bottom: 15px;
+    }
+
+    .hero-title {
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(38px, 4.5vw, 59px);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -2.4px;
+        margin: 0;
+    }
+
+    .hero-title span {
+        color: var(--teal);
+    }
+
+    .hero-copy {
+        color: #66798A;
+        font-size: 16px;
+        line-height: 1.85;
+        max-width: 590px;
+        margin-top: 20px;
+    }
+
+    .hero-note {
+        color: #8795A2;
+        font-size: 11px;
+        line-height: 1.8;
+        letter-spacing: 0.3px;
+        margin-top: 18px;
+    }
+
+    .hero-panel {
+        background: linear-gradient(135deg, #10283F, #1B5262);
+        border-radius: 22px;
+        padding: 35px;
+        color: #FFFFFF;
+        min-height: 225px;
+        box-shadow: 0 16px 38px rgba(16,40,63,0.12);
+    }
+
+    .hero-panel h3 {
+        color: #FFFFFF !important;
+        font-size: 23px;
+        margin-bottom: 10px;
+    }
+
+    .hero-panel p {
+        color: #D9E7EC !important;
+        line-height: 1.8;
+        font-size: 14px;
+    }
+
+    /* Section labels and cards */
+    .section-kicker {
+        color: var(--teal);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-top: 28px;
+        margin-bottom: 7px;
+    }
+
+    .section-title {
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+        margin-bottom: 18px;
+    }
+
+    .stat-card, .feature-card, .content-card {
+        background: #FFFFFF;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 23px;
+        box-shadow: 0 7px 24px rgba(16,40,63,0.035);
+        height: 100%;
+    }
+
+    .stat-label {
+        color: #7B8A98;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .stat-number {
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: 31px;
+        font-weight: 800;
+        margin-top: 9px;
+    }
+
+    .feature-card h3, .content-card h3 {
+        color: var(--navy);
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 9px;
+    }
+
+    .feature-card p, .content-card p {
+        color: #6B7D8D;
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .feature-index {
+        color: var(--teal);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    .callout {
+        background: linear-gradient(110deg, #10283F, #1B5262);
+        border-radius: 19px;
+        padding: 34px;
+        margin-top: 28px;
+    }
+
+    .callout h2 {
+        color: #FFFFFF !important;
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+
+    .callout p {
+        color: #D9E7EC !important;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* Analyzer */
+    .page-intro {
+        background: #FFFFFF;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 25px 28px;
+        margin: 12px 0 22px;
+    }
+
+    .page-intro p {
+        margin-bottom: 0;
+        line-height: 1.8;
+    }
+
+    [data-testid="stFileUploader"] {
+        background: #FFFFFF;
+        border: 1px dashed #A9C5CC;
+        border-radius: 14px;
         padding: 15px;
     }
-}
-/* PREMIUM BRANDING */
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -1.3px;
-    color: #10283F;
-}
+    .stTextArea textarea, .stTextInput input {
+        background: #FFFFFF;
+        border: 1px solid #DCE5EB;
+        border-radius: 10px;
+    }
 
-.brand span {
-    color: #218C89;
-}
+    div[data-testid="stMetric"] {
+        background: #FFFFFF;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 17px;
+        box-shadow: 0 5px 18px rgba(16,40,63,0.035);
+    }
 
-.brand-tagline {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #718096;
-    font-weight: 600;
-    margin-top: 2px;
-}
+    [data-testid="stDataFrame"] {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+    }
 
-/* NAVIGATION TEXT FIX */
+    /* Footer */
+    .footer {
+        border-top: 1px solid var(--line);
+        margin-top: 42px;
+        padding: 24px 0 5px;
+        text-align: center;
+        color: #8795A2;
+        font-size: 11px;
+        line-height: 1.9;
+    }
 
-.stButton > button {
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
-}
+    hr {
+        border-color: var(--line);
+    }
 
-.stButton > button p {
-    color: #FFFFFF !important;
-}
+    @media (max-width: 768px) {
+        .main .block-container {
+            padding: 1rem 1rem 2rem;
+        }
+        .brand-shell {
+            padding: 13px 15px;
+        }
+        .brand-name {
+            font-size: 22px;
+        }
+        .hero-title {
+            font-size: 39px;
+        }
+        .hero-panel, .callout {
+            padding: 24px;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
-.stButton > button:hover {
-    background: #176E70 !important;
-    color: #FFFFFF !important;
-}
-</style>
-""", unsafe_allow_html=True)
 
+# =========================================================
+# LOAD DATA AND MODEL FROM HUGGING FACE
+# Keep the existing repository and filenames unchanged.
+# =========================================================
 
-
-# ================= LOAD PROJECT DATA =================
-
-@st.cache_resource
+@st.cache_resource(show_spinner="Loading SmartHire AI project data...")
 def load_project():
     if "HF_TOKEN" not in st.secrets:
-        raise RuntimeError("HF_TOKEN is missing from Streamlit Secrets.")
+        raise RuntimeError(
+            "HF_TOKEN is missing. Add it in Streamlit app Secrets."
+        )
 
     token = st.secrets["HF_TOKEN"]
 
-    data_file = hf_hub_download(
+    data_path = hf_hub_download(
         repo_id=HF_REPO_ID,
-        filename="SmartHire_Cleaned_Dataset.csv",
+        filename=DATA_FILE,
         repo_type="model",
-        token=token
+        token=token,
+    )
+    vectorizer_path = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename=VECTORIZER_FILE,
+        repo_type="model",
+        token=token,
+    )
+    matrix_path = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename=MATRIX_FILE,
+        repo_type="model",
+        token=token,
     )
 
-    vectorizer_file = hf_hub_download(
-        repo_id=HF_REPO_ID,
-        filename="SmartHire_TFIDF_Vectorizer.pkl",
-        repo_type="model",
-        token=token
-    )
-
-    matrix_file = hf_hub_download(
-        repo_id=HF_REPO_ID,
-        filename="SmartHire_TFIDF_Matrix.pkl",
-        repo_type="model",
-        token=token
-    )
-
-    data = pd.read_csv(data_file)
-    vectorizer = joblib.load(vectorizer_file)
-    matrix = joblib.load(matrix_file)
+    data = pd.read_csv(data_path)
+    vectorizer = joblib.load(vectorizer_path)
+    matrix = joblib.load(matrix_path)
 
     if len(data) != matrix.shape[0]:
-        raise ValueError("Dataset and matrix size do not match.")
+        raise ValueError(
+            "Dataset and TF-IDF matrix row counts do not match."
+        )
 
     return data, vectorizer, matrix
+
 
 try:
     df, vectorizer, tfidf_matrix = load_project()
     project_ready = True
     project_error = None
-
 except Exception as error:
+    df = None
+    vectorizer = None
+    tfidf_matrix = None
     project_ready = False
     project_error = str(error)
-    df, vectorizer, tfidf_matrix = None, None, None
 
 
-# ================= HELPER FUNCTIONS =================
+# =========================================================
+# HELPER FUNCTIONS
+# =========================================================
 
-def clean_text(text):
-    text = str(text).lower()
-    text = re.sub(r"[^a-zA-Z0-9+#. ]", " ", text)
-    text = re.sub(r"\s+", " ", text)
-    return text.strip()
+def clean_text(value):
+    value = str(value).lower()
+    value = re.sub(r"[^a-zA-Z0-9+#. ]", " ", value)
+    value = re.sub(r"\s+", " ", value)
+    return value.strip()
 
 
-def extract_resume(file):
-    content = file.getvalue()
-    filename = file.name.lower()
+def extract_resume(uploaded_file):
+    content = uploaded_file.getvalue()
+    filename = uploaded_file.name.lower()
 
     if filename.endswith(".txt"):
         return content.decode("utf-8", errors="ignore")
@@ -483,529 +461,621 @@ def extract_resume(file):
     if filename.endswith(".pdf"):
         reader = PdfReader(io.BytesIO(content))
         return "\n".join(
-            page.extract_text() or ""
-            for page in reader.pages
+            page.extract_text() or "" for page in reader.pages
         )
 
     if filename.endswith(".docx"):
         document = Document(io.BytesIO(content))
         return "\n".join(
-            paragraph.text
-            for paragraph in document.paragraphs
+            paragraph.text for paragraph in document.paragraphs
         )
 
-    return ""
+    raise ValueError("Unsupported file type.")
 
 
-def find_resume_column(data):
-    possible = [
-        "cleaned_resume",
-        "resume_cleaned",
-        "cleaned_text",
-        "resume",
-        "text"
-    ]
-
-    for column in data.columns:
-        if column.lower() in possible:
-            return column
-
+def find_column(data, possible_names):
+    normalized = {
+        str(column).strip().lower(): column
+        for column in data.columns
+    }
+    for name in possible_names:
+        if name in normalized:
+            return normalized[name]
     return None
 
 
 SKILLS = [
-    "python", "java", "javascript", "html", "css",
-    "react", "node.js", "sql", "mysql", "mongodb",
-    "machine learning", "data analysis", "communication",
-    "project management", "excel", "c++", "git",
-    "cloud computing", "artificial intelligence",
-    "problem solving", "teamwork", "leadership"
+    "python", "java", "javascript", "html", "css", "react",
+    "node.js", "sql", "mysql", "mongodb", "machine learning",
+    "data analysis", "communication", "project management",
+    "excel", "c++", "git", "cloud computing",
+    "artificial intelligence", "problem solving",
+    "teamwork", "leadership", "flask", "django",
+    "power bi", "tableau", "typescript", "bootstrap",
 ]
 
 
-def compare_skills(resume, job):
-    resume = resume.lower()
-    job = job.lower()
+def compare_skills(resume_text, job_text):
+    resume_lower = resume_text.lower()
+    job_lower = job_text.lower()
 
-    required = [s for s in SKILLS if s in job]
-    matched = [s for s in required if s in resume]
-    missing = [s for s in required if s not in resume]
-
+    required = [skill for skill in SKILLS if skill in job_lower]
+    matched = [skill for skill in required if skill in resume_lower]
+    missing = [skill for skill in required if skill not in resume_lower]
     return matched, missing
 
 
-# ================= NAVBAR =================
+def render_footer():
+    st.markdown(
+        """
+        <div class="footer">
+            <strong>SmartHire AI</strong> · Career Intelligence<br>
+            Resume analysis and recruitment support demonstration
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-st.markdown("""
-<div class="navbar">
-    <div class="brand-wrap">
-        <div class="brand-mark">SH</div>
+
+def render_page_intro(title, description):
+    st.markdown(
+        f"""
+        <div class="page-intro">
+            <div class="eyebrow">SMART HIRE AI · CAREER INTELLIGENCE</div>
+            <h1 style="margin:0 0 8px 0;">{title}</h1>
+            <p>{description}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+# =========================================================
+# BRAND HEADER AND NAVIGATION
+# =========================================================
+
+st.markdown(
+    """
+    <div class="brand-shell">
+        <div class="brand-symbol">SH</div>
         <div>
-            <div class="brand">SmartHire <span>AI</span></div>
-            <div class="brand-tagline">CAREER INTELLIGENCE</div>
+            <div class="brand-name">SmartHire <span>AI</span></div>
+            <div class="brand-caption">CAREER INTELLIGENCE PLATFORM</div>
         </div>
     </div>
-</div>
-""", unsafe_allow_html=True)
-
-
-# ================= PROFESSIONAL NAVIGATION =================
+    """,
+    unsafe_allow_html=True,
+)
 
 if "current_page" not in st.session_state:
     st.session_state.current_page = "Home"
 
 
-def change_page(page):
-    st.session_state.current_page = page
+def change_page(page_name):
+    st.session_state.current_page = page_name
 
 
-nav1, nav2, nav3, nav4 = st.columns(4)
+nav_columns = st.columns(4)
+navigation = [
+    ("Home", "nav_home"),
+    ("Resume Analyzer", "nav_analyzer"),
+    ("About", "nav_about"),
+    ("Contact", "nav_contact"),
+]
 
-with nav1:
-    st.button(
-        "Home",
-        key="nav_home",
-        use_container_width=True,
-        on_click=change_page,
-        args=("Home",)
-    )
-
-with nav2:
-    st.button(
-        "Resume Analyzer",
-        key="nav_analyzer",
-        use_container_width=True,
-        on_click=change_page,
-        args=("Resume Analyzer",)
-    )
-
-with nav3:
-    st.button(
-        "About",
-        key="nav_about",
-        use_container_width=True,
-        on_click=change_page,
-        args=("About",)
-    )
-
-with nav4:
-    st.button(
-        "Contact",
-        key="nav_contact",
-        use_container_width=True,
-        on_click=change_page,
-        args=("Contact",)
-    )
+for column, (page_name, button_key) in zip(nav_columns, navigation):
+    with column:
+        st.button(
+            page_name,
+            key=button_key,
+            use_container_width=True,
+            on_click=change_page,
+            args=(page_name,),
+        )
 
 selected_page = st.session_state.current_page
-
 st.divider()
 
 
-
-# ================= HOME PAGE =================
+# =========================================================
+# HOME PAGE
+# =========================================================
 
 if selected_page == "Home":
-    hero_left, hero_right = st.columns([1.25, 0.85], gap="large")
+    hero_text, hero_visual = st.columns([1.25, 0.85], gap="large")
 
-    with hero_left:
-        st.markdown("""
-        <div style="padding:45px 10px 30px 5px;">
-            <div style="
-                color:#218C89;
-                font-size:12px;
-                font-weight:800;
-                letter-spacing:3px;
-                margin-bottom:18px;">
-                CAREER INTELLIGENCE PLATFORM
+    with hero_text:
+        st.markdown(
+            """
+            <div style="padding:34px 4px 18px 2px;">
+                <div class="eyebrow">CAREER INTELLIGENCE PLATFORM</div>
+                <h1 class="hero-title">
+                    Smarter Hiring.<br>
+                    <span>Better Careers.</span>
+                </h1>
+                <p class="hero-copy">
+                    A structured resume analysis platform designed to
+                    compare CV content with job requirements, review
+                    relevant skills and explore similar candidate profiles.
+                </p>
+                <p class="hero-note">
+                    RESUME EVALUATION &nbsp; · &nbsp;
+                    SKILLS COMPARISON &nbsp; · &nbsp;
+                    CANDIDATE SIMILARITY
+                </p>
             </div>
-            <h1 style="
-                color:#10283F;
-                font-size:clamp(38px,4.5vw,58px);
-                line-height:1.12;
-                font-weight:800;
-                letter-spacing:-2px;">
-                Smarter Hiring.<br>
-                <span style="color:#218C89;">
-                    Better Careers.
-                </span>
-            </h1>
-
-            <p style="
-                color:#62758A;
-                font-size:16px;
-                line-height:1.9;
-                max-width:560px;
-                margin-top:22px;">
-                A professional resume analysis platform designed
-                to evaluate CV relevance, compare skills and
-                explore candidate profiles through text similarity.
-            </p>
-
-        </div>
-        """, unsafe_allow_html=True)
-
+            """,
+            unsafe_allow_html=True,
+        )
         if st.button(
             "Explore Resume Analyzer",
-            key="home_analyzer_button"
+            key="home_analyzer_button",
+            type="primary",
         ):
             st.session_state.current_page = "Resume Analyzer"
             st.rerun()
 
-        st.markdown("""
-        <p style="
-            color:#8291A1;
-            font-size:12px;
-            margin-top:18px;">
-            Resume Evaluation &nbsp; | &nbsp;
-            Skills Comparison &nbsp; | &nbsp;
-            Candidate Matching
-        </p>
-        """, unsafe_allow_html=True)
-
-    with hero_right:
-
-        st.image(
-            "professional_woman.png",
-            use_container_width=True
-        )
+    with hero_visual:
+        if HERO_IMAGE.exists():
+            st.image(
+                str(HERO_IMAGE),
+                use_container_width=True,
+            )
+        else:
+            st.markdown(
+                """
+                <div class="hero-panel">
+                    <div class="eyebrow" style="color:#9EDBD3;">
+                        SMARTER TALENT INSIGHTS
+                    </div>
+                    <h3>Clarity in every application.</h3>
+                    <p>
+                        Review resume relevance, compare skills and
+                        explore candidate profiles through text similarity.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
     st.markdown(
-        '<div class="section-heading">Platform Overview</div>',
-        unsafe_allow_html=True
+        '<div class="section-kicker">AT A GLANCE</div>'
+        '<div class="section-title">Platform Overview</div>',
+        unsafe_allow_html=True,
     )
+
     if project_ready:
         total_records = len(df)
+        category_column = find_column(df, ["category"])
         categories = (
-            df["Category"].nunique()
-            if "Category" in df.columns else 0
+            int(df[category_column].nunique())
+            if category_column is not None else 0
         )
-        features = tfidf_matrix.shape[1]
+        feature_count = int(tfidf_matrix.shape[1])
     else:
         total_records = 0
         categories = 0
-        features = 0
+        feature_count = 0
 
-    col1, col2, col3 = st.columns(3)
+    stat1, stat2, stat3 = st.columns(3)
+    stats = [
+        (stat1, "CV RECORDS", f"{total_records:,}"),
+        (stat2, "CV CATEGORIES", f"{categories:,}"),
+        (stat3, "TF-IDF FEATURES", f"{feature_count:,}"),
+    ]
 
-    with col1:
-        st.markdown(f"""
-        <div class="stat-card">
-            <div class="stat-label">CV Records</div>
-            <div class="stat-value">{total_records:,}</div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col2:
-        st.markdown(f"""
-        <div class="stat-card">
-            <div class="stat-label">CV Categories</div>
-            <div class="stat-value">{categories:,}</div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col3:
-        st.markdown(f"""
-        <div class="stat-card">
-            <div class="stat-label">TF-IDF Features</div>
-            <div class="stat-value">{features:,}</div>
-        </div>
-        """, unsafe_allow_html=True)
+    for column, label, value in stats:
+        with column:
+            st.markdown(
+                f"""
+                <div class="stat-card">
+                    <div class="stat-label">{label}</div>
+                    <div class="stat-number">{value}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
     st.markdown(
-        '<div class="section-heading">Our Platform Features</div>',
-        unsafe_allow_html=True
+        '<div class="section-kicker">WHAT THE PLATFORM OFFERS</div>'
+        '<div class="section-title">Built for structured evaluation</div>',
+        unsafe_allow_html=True,
     )
 
-    a, b, c = st.columns(3)
+    feature_columns = st.columns(3)
+    feature_items = [
+        (
+            "01",
+            "Resume Evaluation",
+            "Compare resume text with a job description using text similarity.",
+        ),
+        (
+            "02",
+            "Skills Comparison",
+            "Review listed skills that appear in both the resume and job requirements.",
+        ),
+        (
+            "03",
+            "Candidate Matching",
+            "Explore similar dataset records using TF-IDF and cosine similarity.",
+        ),
+    ]
 
-    with a:
-        st.markdown("""
-        <div class="info-card">
-            <h3>Resume Evaluation</h3>
-            <p>Review resume relevance against a selected job description.</p>
+    for column, (number, title, description) in zip(
+        feature_columns, feature_items
+    ):
+        with column:
+            st.markdown(
+                f"""
+                <div class="feature-card">
+                    <div class="feature-index">FEATURE {number}</div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    st.markdown(
+        """
+        <div class="callout">
+            <h2>Make every resume count.</h2>
+            <p>
+                Bring more structure and clarity to resume evaluation
+                with an easy-to-use analysis workflow.
+            </p>
         </div>
-        """, unsafe_allow_html=True)
-
-    with b:
-        st.markdown("""
-        <div class="info-card">
-            <h3>Skills Comparison</h3>
-            <p>Identify listed skills that match job requirements and those to review.</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with c:
-        st.markdown("""
-        <div class="info-card">
-            <h3>Candidate Matching</h3>
-            <p>Explore similar resume records using TF-IDF and cosine similarity.</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown("""
-    <div class="photo-banner">
-        <h2>Make Every Resume Count</h2>
-        <p>Bring more structure and clarity to resume evaluation.</p>
-    </div>
-    """, unsafe_allow_html=True)
+        """,
+        unsafe_allow_html=True,
+    )
 
     if not project_ready:
         st.error("The dataset or model files could not be loaded.")
         st.code(project_error)
-# ================= RESUME ANALYZER =================
+
+
+# =========================================================
+# RESUME ANALYZER PAGE
+# =========================================================
 
 elif selected_page == "Resume Analyzer":
-
-    st.title("Resume Analyzer")
-
-    st.write(
-        "Upload your resume and enter a job description "
-        "to evaluate their text similarity."
+    render_page_intro(
+        "Resume Analyzer",
+        "Upload a resume and add a job description to review text "
+        "similarity, listed skills and related dataset profiles.",
     )
 
-    st.markdown("""
-    <div class="photo-banner">
-        <h2>Professional Resume Assessment</h2>
-        <p>Review resume relevance, skills and similar dataset profiles.</p>
-    </div>
-    """, unsafe_allow_html=True)
-
     if not project_ready:
-        st.error("Project data is not available.")
+        st.error("Project data is currently unavailable.")
         st.code(project_error)
-
     else:
-        left, right = st.columns(2)
+        upload_column, job_column = st.columns(2, gap="large")
 
-        with left:
-            st.subheader("Upload Resume")
+        with upload_column:
+            st.subheader("01 · Upload Resume")
             uploaded_file = st.file_uploader(
-                "Select a PDF, DOCX or TXT file",
-                type=["pdf", "docx", "txt"]
+                "Choose a PDF, DOCX or TXT file",
+                type=["pdf", "docx", "txt"],
+                help="Upload a text-based resume for analysis.",
             )
 
-        with right:
-            st.subheader("Job Description")
+        with job_column:
+            st.subheader("02 · Job Description")
             job_description = st.text_area(
-                "Enter job requirements",
+                "Paste the job requirements",
                 height=190,
-                placeholder="Paste the job description here..."
+                placeholder=(
+                    "Add the role summary, required skills "
+                    "and job responsibilities..."
+                ),
             )
 
-        if st.button("Analyze Resume", use_container_width=True):
+        analyze_clicked = st.button(
+            "Analyze Resume",
+            key="analyze_resume_button",
+            type="primary",
+            use_container_width=True,
+        )
 
+        if analyze_clicked:
             if uploaded_file is None:
-                st.warning("Please upload your resume.")
-
+                st.warning("Please upload a resume first.")
             elif not job_description.strip():
                 st.warning("Please enter a job description.")
-
             else:
                 try:
-                    resume_text = extract_resume(uploaded_file)
+                    with st.spinner("Analyzing resume content..."):
+                        resume_text = extract_resume(uploaded_file)
 
-                    if not resume_text.strip():
-                        st.error(
-                            "Could not extract readable text from this file."
-                        )
-
-                    else:
-                        resume_clean = clean_text(resume_text)
-                        job_clean = clean_text(job_description)
-
-                        resume_vector = vectorizer.transform(
-                            [resume_clean]
-                        )
-                        job_vector = vectorizer.transform(
-                            [job_clean]
-                        )
-
-                        score = cosine_similarity(
-                            resume_vector,
-                            job_vector
-                        )[0][0]
-
-                        percentage = round(float(score) * 100, 2)
-
-                        st.divider()
-                        st.subheader("Analysis Results")
-
-                        st.metric(
-                            "Text Similarity",
-                            f"{percentage}%"
-                        )
-
-                        st.progress(
-                            min(max(float(score), 0.0), 1.0)
-                        )
-
-                        st.caption(
-                            "This score measures text similarity. "
-                            "It is not a hiring probability or guarantee."
-                        )
-
-                        matched, missing = compare_skills(
-                            resume_text,
-                            job_description
-                        )
-
-                        col1, col2 = st.columns(2)
-
-                        with col1:
-                            st.markdown("#### Matched Skills")
-                            if matched:
-                                for skill in matched:
-                                    st.write("- " + skill.title())
-                            else:
-                                st.write("No listed matching skills found.")
-
-                        with col2:
-                            st.markdown("#### Skills to Review")
-                            if missing:
-                                for skill in missing:
-                                    st.write("- " + skill.title())
-                            else:
-                                st.write("No missing listed skills found.")
-
-                        resume_column = find_resume_column(df)
-
-                        if (
-                            resume_column is not None
-                            and "Category" in df.columns
-                        ):
-                            st.divider()
-                            st.subheader("Similar Dataset Profiles")
-
-                            dataset_scores = cosine_similarity(
-                                resume_vector,
-                                tfidf_matrix
-                            ).flatten()
-
-                            top_indices = dataset_scores.argsort()[-5:][::-1]
-
-                            result_data = df.iloc[top_indices][
-                                ["Category"]
-                            ].copy()
-
-                            result_data["Similarity"] = [
-                                round(
-                                    float(dataset_scores[i]) * 100, 2
-                                )
-                                for i in top_indices
-                            ]
-
-                            result_data.index = range(
-                                1, len(result_data) + 1
+                        if not resume_text.strip():
+                            st.error(
+                                "No readable text was found. "
+                                "Please try another text-based document."
                             )
-
-                            st.dataframe(
-                                result_data,
-                                use_container_width=True
-                            )
-
                         else:
-                            st.info(
-                                "The dataset does not contain the expected "
-                                "resume and Category columns."
+                            resume_clean = clean_text(resume_text)
+                            job_clean = clean_text(job_description)
+
+                            resume_vector = vectorizer.transform(
+                                [resume_clean]
                             )
+                            job_vector = vectorizer.transform(
+                                [job_clean]
+                            )
+
+                            similarity = float(
+                                cosine_similarity(
+                                    resume_vector, job_vector
+                                )[0][0]
+                            )
+                            similarity_percent = round(
+                                similarity * 100, 2
+                            )
+
+                            st.divider()
+                            st.markdown(
+                                '<div class="section-kicker">ANALYSIS OUTPUT</div>'
+                                '<div class="section-title">Resume assessment</div>',
+                                unsafe_allow_html=True,
+                            )
+
+                            metric_col, explanation_col = st.columns(
+                                [0.75, 1.25], gap="large"
+                            )
+
+                            with metric_col:
+                                st.metric(
+                                    "Text Similarity",
+                                    f"{similarity_percent}%",
+                                )
+                                st.progress(
+                                    min(max(similarity, 0.0), 1.0)
+                                )
+
+                            with explanation_col:
+                                st.markdown(
+                                    """
+                                    <div class="content-card">
+                                        <h3>How to read this result</h3>
+                                        <p>
+                                            This percentage represents textual
+                                            similarity between the uploaded
+                                            resume and the job description.
+                                            It is not a hiring probability,
+                                            professional assessment or guarantee.
+                                        </p>
+                                    </div>
+                                    """,
+                                    unsafe_allow_html=True,
+                                )
+
+                            matched, missing = compare_skills(
+                                resume_text, job_description
+                            )
+
+                            st.markdown(
+                                '<div class="section-kicker">SKILL REVIEW</div>'
+                                '<div class="section-title">Skills comparison</div>',
+                                unsafe_allow_html=True,
+                            )
+
+                            matched_col, missing_col = st.columns(2)
+
+                            with matched_col:
+                                st.markdown("#### Matched listed skills")
+                                if matched:
+                                    for skill in matched:
+                                        st.success(skill.title())
+                                else:
+                                    st.info(
+                                        "No listed matching skills were found."
+                                    )
+
+                            with missing_col:
+                                st.markdown("#### Skills to review")
+                                if missing:
+                                    for skill in missing:
+                                        st.warning(skill.title())
+                                else:
+                                    st.success(
+                                        "No missing listed skills were found."
+                                    )
+
+                            resume_column = find_column(
+                                df,
+                                [
+                                    "cleaned_resume",
+                                    "resume_cleaned",
+                                    "cleaned_text",
+                                    "resume",
+                                    "text",
+                                ],
+                            )
+                            category_column = find_column(
+                                df, ["category"]
+                            )
+
+                            if (
+                                resume_column is not None
+                                and category_column is not None
+                            ):
+                                st.markdown(
+                                    '<div class="section-kicker">DATASET EXPLORATION</div>'
+                                    '<div class="section-title">Similar dataset profiles</div>',
+                                    unsafe_allow_html=True,
+                                )
+
+                                profile_scores = cosine_similarity(
+                                    resume_vector, tfidf_matrix
+                                ).flatten()
+
+                                top_indices = profile_scores.argsort()[
+                                    -5:
+                                ][::-1]
+
+                                results = df.iloc[top_indices][
+                                    [category_column]
+                                ].copy()
+                                results.rename(
+                                    columns={
+                                        category_column: "Resume Category"
+                                    },
+                                    inplace=True,
+                                )
+                                results["Similarity"] = [
+                                    round(
+                                        float(profile_scores[index]) * 100,
+                                        2,
+                                    )
+                                    for index in top_indices
+                                ]
+                                results.index = range(
+                                    1, len(results) + 1
+                                )
+
+                                st.dataframe(
+                                    results,
+                                    use_container_width=True,
+                                )
+                            else:
+                                st.info(
+                                    "Similar profiles are unavailable because "
+                                    "the dataset does not contain the expected "
+                                    "resume text and category columns."
+                                )
 
                 except Exception as error:
-                    st.error("Analysis could not be completed.")
+                    st.error("The analysis could not be completed.")
                     st.exception(error)
 
 
-# ================= ABOUT PAGE =================
+# =========================================================
+# ABOUT PAGE
+# =========================================================
 
 elif selected_page == "About":
-
-    st.title("About SmartHire AI")
-
-    st.markdown("""
-    <div class="photo-banner">
-        <h2>Technology for Better Recruitment</h2>
-        <p>A resume analysis project built around text processing and similarity comparison.</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.subheader("Our Purpose")
-
-    st.write("""
-    SmartHire AI is an academic project designed to demonstrate
-    how resume content can be compared with job requirements.
-
-    The platform helps organize resume evaluation through
-    text extraction, feature processing and similarity analysis.
-    """)
-
-    st.subheader("Technology Stack")
-
-    st.write("""
-    - Python
-    - Streamlit
-    - Pandas
-    - TF-IDF Vectorization
-    - Cosine Similarity
-    - Scikit-learn
-    """)
-
-    st.subheader("Analysis Process")
-
-    st.write("""
-    1. Resume text is extracted from the uploaded document.
-    2. The resume and job description are cleaned.
-    3. Text is converted into TF-IDF feature vectors.
-    4. Cosine Similarity calculates textual similarity.
-    5. Relevant skills and similar dataset records are displayed.
-    """)
-
-
-# ================= CONTACT PAGE =================
-
-elif selected_page == "Contact":
-
-    st.title("Contact SmartHire AI")
-
-    st.markdown("""
-    <div class="photo-banner">
-        <h2>We Value Your Feedback</h2>
-        <p>Share your thoughts about the SmartHire AI demonstration platform.</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    with st.form("contact_form"):
-
-        name = st.text_input("Your Name")
-        email = st.text_input("Your Email")
-        message = st.text_area("Your Message")
-
-        submitted = st.form_submit_button("Submit Feedback")
-
-        if submitted:
-
-            if not name.strip() or not email.strip() or not message.strip():
-                st.warning("Please complete all fields.")
-
-            elif "@" not in email or "." not in email:
-                st.warning("Please enter a valid email address.")
-
-            else:
-                st.success(
-                    "Thank you. Your feedback has been recorded "
-                    "for this demonstration."
-                )
-
-    st.caption(
-        "This demonstration form does not send emails or save submissions."
+    render_page_intro(
+        "About SmartHire AI",
+        "A resume analysis demonstration focused on text processing, "
+        "skill comparison and candidate-profile similarity.",
     )
 
+    about_left, about_right = st.columns(2, gap="large")
 
-# ================= FOOTER =================
+    with about_left:
+        st.markdown(
+            """
+            <div class="content-card">
+                <h3>Our Purpose</h3>
+                <p>
+                    SmartHire AI demonstrates how resume content can be
+                    compared with job requirements using natural language
+                    preprocessing and machine-learning text features.
+                    It is designed to support structured review, not to
+                    make automated hiring decisions.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-st.markdown("""
-<hr>
-<div class="footer">
-    SmartHire AI Career Intelligence<br>
-    Resume Analysis and Recruitment Support Platform
-</div>
-""", unsafe_allow_html=True)
+    with about_right:
+        st.markdown(
+            """
+            <div class="content-card">
+                <h3>Technology Stack</h3>
+                <p>
+                    Python · Streamlit · Pandas · Scikit-learn ·
+                    TF-IDF Vectorization · Cosine Similarity ·
+                    Hugging Face Hub
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown(
+        '<div class="section-kicker">THE WORKFLOW</div>'
+        '<div class="section-title">How the analysis works</div>',
+        unsafe_allow_html=True,
+    )
+
+    workflow = st.columns(4)
+    workflow_items = [
+        ("01", "Extract", "Read text from the uploaded resume."),
+        ("02", "Prepare", "Clean and normalize the text."),
+        ("03", "Compare", "Create TF-IDF vectors and calculate similarity."),
+        ("04", "Review", "Display the result, skills and related profiles."),
+    ]
+
+    for column, (number, title, description) in zip(
+        workflow, workflow_items
+    ):
+        with column:
+            st.markdown(
+                f"""
+                <div class="feature-card">
+                    <div class="feature-index">STEP {number}</div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+
+# =========================================================
+# CONTACT PAGE
+# =========================================================
+
+elif selected_page == "Contact":
+    render_page_intro(
+        "Contact SmartHire AI",
+        "Share feedback about this demonstration platform.",
+    )
+
+    st.markdown(
+        """
+        <div class="content-card">
+            <h3>We value your feedback</h3>
+            <p>
+                Use the form below to preview a feedback submission.
+                This demonstration does not send or store messages.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    with st.form("contact_feedback_form", clear_on_submit=False):
+        name = st.text_input("Your Name")
+        email = st.text_input("Your Email")
+        message = st.text_area(
+            "Your Message",
+            height=150,
+            placeholder="Write your feedback here...",
+        )
+        submitted = st.form_submit_button(
+            "Submit Feedback",
+            use_container_width=True,
+        )
+
+        if submitted:
+            if not name.strip() or not email.strip() or not message.strip():
+                st.warning("Please complete all fields.")
+            elif not re.match(
+                r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email.strip()
+            ):
+                st.warning("Please enter a valid email address.")
+            else:
+                st.success(
+                    "Thank you for your feedback. "
+                    "This is a demonstration form; no message was sent or stored."
+                )
+
+
+# =========================================================
+# FOOTER
+# =========================================================
+
+render_footer()
