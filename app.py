@@ -664,43 +664,11 @@ if selected_page == "Home":
         """, unsafe_allow_html=True)
 
     with hero_right:
-        st.markdown("""
-        <div style="
-            min-height:390px;
-            border-radius:22px;
-            background:
-            linear-gradient(145deg,#E7F0F1,#DCE8ED);
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            padding:25px;
-            margin-top:30px;
-            text-align:center;">
-            <div>
-                <div style="
-                    font-size:70px;
-                    font-weight:800;
-                    letter-spacing:-5px;
-                    color:#218C89;">
-                    SH
-                </div>
-                <div style="
-                    color:#10283F;
-                    font-size:21px;
-                    font-weight:800;">
-                    SmartHire AI
-                </div>
-                <div style="
-                    color:#718096;
-                    font-size:12px;
-                    letter-spacing:2px;
-                    margin-top:8px;">
-                    CAREER INTELLIGENCE
-                </div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
+    with hero_right:
+        st.image(
+            "professional_woman.png",
+            use_container_width=True
+        )
     st.markdown(
         '<div class="section-heading">Platform Overview</div>',
         unsafe_allow_html=True
