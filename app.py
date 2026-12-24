@@ -192,6 +192,35 @@ st.markdown(
     }
     .footer strong { color: var(--forest-deep); font: 800 17px Manrope; }
 
+
+    /* Compact public header: restrained navigation and a clean search field */
+    [data-testid="stForm"] {
+        border: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+    }
+    [data-testid="stForm"] input {
+        min-height: 42px !important;
+        border-radius: 999px !important;
+        padding-left: 17px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #DCE5DA !important;
+        box-shadow: 0 4px 16px rgba(23,61,53,.045) !important;
+        font-size: 13px !important;
+    }
+    [data-testid="stForm"] button {
+        min-height: 42px !important;
+        min-width: 58px !important;
+        border-radius: 999px !important;
+        background: #173D35 !important;
+        border: 1px solid #173D35 !important;
+        font-size: 12px !important;
+        letter-spacing: .2px !important;
+    }
+    [data-testid="stForm"] button:hover {
+        background: #24584B !important;
+        transform: translateY(-1px);
+    }
     /* Native Streamlit controls */
     .stButton > button, .stFormSubmitButton > button {
         border-radius: 12px !important; min-height: 46px;
@@ -349,11 +378,11 @@ def search_public_site():
         st.session_state.public_search_message = ""
     elif query:
         st.session_state.public_search_message = (
-            "No matching section found. Try Home, Resume, Skills, Dataset, How It Works or Contact."
+            "No matching section found. Try searching for roles, skills, resumes or project details."
         )
 
-header_brand, nav_home, nav_about, nav_contact, search_area = st.columns(
-    [2.3, 0.85, 0.85, 0.95, 3.4], gap="small", vertical_alignment="center"
+header_brand, nav_home, search_area = st.columns(
+    [2.5, 0.8, 3.7], gap="medium", vertical_alignment="center"
 )
 with header_brand:
     st.markdown(
@@ -364,23 +393,17 @@ with header_brand:
 with nav_home:
     st.button("Home", key="public_home", use_container_width=True,
               on_click=set_public_page, args=("Overview",))
-with nav_about:
-    st.button("About", key="public_about", use_container_width=True,
-              on_click=set_public_page, args=("Project Details",))
-with nav_contact:
-    st.button("Contact", key="public_contact", use_container_width=True,
-              on_click=set_public_page, args=("Project Details",))
 with search_area:
     with st.form("public_global_search", clear_on_submit=False):
-        search_input_col, search_button_col = st.columns([5, 1], gap="small")
+        search_input_col, search_button_col = st.columns([6, 0.8], gap="small")
         with search_input_col:
             st.text_input(
-                "Search the public website",
-                placeholder="Search jobs, skills, dataset, workflow...",
+                "Search",
+                placeholder="⌕  Search roles, skills or insights",
                 label_visibility="collapsed", key="public_search",
             )
         with search_button_col:
-            st.form_submit_button("Search", use_container_width=True, on_click=search_public_site)
+            st.form_submit_button("↗", use_container_width=True, on_click=search_public_site)
 if st.session_state.get("public_search_message"):
     st.info(st.session_state.public_search_message)
 st.markdown('<div style="height:1px;background:#E1E7DF;margin:2px 0 18px"></div>',
