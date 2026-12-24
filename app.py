@@ -193,32 +193,39 @@ st.markdown(
     .footer strong { color: var(--forest-deep); font: 800 17px Manrope; }
 
 
-    /* Compact public header: restrained navigation and a clean search field */
+    /* Premium minimal header search */
     [data-testid="stForm"] {
         border: 0 !important;
         padding: 0 !important;
         background: transparent !important;
+        margin: 0 !important;
     }
     [data-testid="stForm"] input {
-        min-height: 42px !important;
-        border-radius: 999px !important;
-        padding-left: 17px !important;
-        background: #FFFFFF !important;
-        border: 1px solid #DCE5DA !important;
-        box-shadow: 0 4px 16px rgba(23,61,53,.045) !important;
+        min-height: 46px !important;
+        border-radius: 14px !important;
+        padding: 0 19px !important;
+        background: rgba(255,255,255,.96) !important;
+        border: 1px solid #D9E3D8 !important;
+        box-shadow: 0 7px 22px rgba(23,61,53,.055) !important;
         font-size: 13px !important;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    [data-testid="stForm"] input:focus {
+        border-color: #8EAF73 !important;
+        box-shadow: 0 0 0 3px rgba(142,175,115,.13), 0 8px 24px rgba(23,61,53,.06) !important;
     }
     [data-testid="stForm"] button {
-        min-height: 42px !important;
-        min-width: 58px !important;
-        border-radius: 999px !important;
+        min-height: 46px !important;
+        min-width: 54px !important;
+        border-radius: 14px !important;
         background: #173D35 !important;
         border: 1px solid #173D35 !important;
-        font-size: 12px !important;
-        letter-spacing: .2px !important;
+        font-size: 19px !important;
+        font-weight: 600 !important;
     }
     [data-testid="stForm"] button:hover {
         background: #24584B !important;
+        border-color: #24584B !important;
         transform: translateY(-1px);
     }
     /* Native Streamlit controls */
@@ -357,7 +364,7 @@ def footer():
         unsafe_allow_html=True,
     )
 
-# ------------------------- PUBLIC HEADER + GLOBAL SEARCH -------------------------
+# ------------------------- MINIMAL BRAND HEADER + PREMIUM SEARCH -------------------------
 def set_public_page(destination):
     st.session_state.page = destination
     st.session_state.main_navigation = destination
@@ -381,29 +388,26 @@ def search_public_site():
             "No matching section found. Try searching for roles, skills, resumes or project details."
         )
 
-header_brand, nav_home, search_area = st.columns(
-    [2.5, 0.8, 3.7], gap="medium", vertical_alignment="center"
+header_brand, search_area = st.columns(
+    [2.1, 4.2], gap="large", vertical_alignment="center"
 )
 with header_brand:
     st.markdown(
-        '<div style="padding:8px 0 12px;font:800 21px Manrope;color:#102D28">'
-        'SmartHire <span style="color:#789B5D">AI</span></div>',
+        '<div style="padding:8px 0 12px;font:800 22px Manrope;color:#102D28;'
+        'letter-spacing:-.8px">SmartHire <span style="color:#789B5D">AI</span></div>',
         unsafe_allow_html=True,
     )
-with nav_home:
-    st.button("Home", key="public_home", use_container_width=True,
-              on_click=set_public_page, args=("Overview",))
 with search_area:
     with st.form("public_global_search", clear_on_submit=False):
-        search_input_col, search_button_col = st.columns([6, 0.8], gap="small")
+        search_input_col, search_button_col = st.columns([7, 0.72], gap="small")
         with search_input_col:
             st.text_input(
                 "Search",
-                placeholder="⌕  Search roles, skills or insights",
+                placeholder="Search roles, skills, resumes or insights",
                 label_visibility="collapsed", key="public_search",
             )
         with search_button_col:
-            st.form_submit_button("↗", use_container_width=True, on_click=search_public_site)
+            st.form_submit_button("⌕", use_container_width=True, on_click=search_public_site)
 if st.session_state.get("public_search_message"):
     st.info(st.session_state.public_search_message)
 st.markdown('<div style="height:1px;background:#E1E7DF;margin:2px 0 18px"></div>',
