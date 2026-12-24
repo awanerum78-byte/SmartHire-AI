@@ -28,9 +28,9 @@ VECTORIZER_FILE = "SmartHire_TFIDF_Vectorizer.pkl"
 MATRIX_FILE = "SmartHire_TFIDF_Matrix.pkl"
 
 # Fresh professional photography references
-HERO_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=85"
-ANALYSIS_IMAGE = "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85"
-ABOUT_IMAGE = "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85"
+HERO_IMAGE = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1500&q=85"
+ANALYSIS_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+ABOUT_IMAGE = "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85"
 
 # ------------------------- DESIGN SYSTEM -------------------------
 st.markdown(
@@ -359,8 +359,8 @@ def section_heading(kicker, title, copy=""):
 def footer():
     st.markdown(
         '<div class="footer"><strong>SmartHire AI</strong><br>'
-        'Talent intelligence · Resume analysis · Skills comparison · Candidate similarity'
-        '<br>Machine-learning decision support. Final recruitment decisions remain human-led.</div>',
+        'Intelligent CV &amp; Internship Matching System<br>Student CV analysis · Internship description matching · Skills comparison'
+        '<br>Machine-learning decision support. Match scores are guidance, not selection decisions.</div>',
         unsafe_allow_html=True,
     )
 
@@ -385,7 +385,7 @@ def search_public_site():
         st.session_state.public_search_message = ""
     elif query:
         st.session_state.public_search_message = (
-            "No matching section found. Try searching for roles, skills, resumes or project details."
+            "No matching section found. Try searching for internships, skills, CV matching or project details."
         )
 
 header_brand, search_area = st.columns(
@@ -393,8 +393,10 @@ header_brand, search_area = st.columns(
 )
 with header_brand:
     st.markdown(
-        '<div style="padding:8px 0 12px;font:800 22px Manrope;color:#102D28;'
-        'letter-spacing:-.8px">SmartHire <span style="color:#789B5D">AI</span></div>',
+        '<div style="padding:5px 0 8px;font:800 22px Manrope;color:#102D28;'
+        'letter-spacing:-.8px">SmartHire <span style="color:#789B5D">AI</span></div>'
+        '<div style="font:600 9px Manrope;letter-spacing:.35px;color:#748078;line-height:1.45">'
+        'Intelligent CV &amp; Internship Matching System</div>',
         unsafe_allow_html=True,
     )
 with search_area:
@@ -403,7 +405,7 @@ with search_area:
         with search_input_col:
             st.text_input(
                 "Search",
-                placeholder="Search roles, skills, resumes or insights",
+                placeholder="Search internships, skills or CV insights",
                 label_visibility="collapsed", key="public_search",
             )
         with search_button_col:
@@ -418,7 +420,7 @@ with st.sidebar:
     st.markdown(
         '<div class="side-brand"><div class="side-mark">SH</div>'
         '<div class="side-name">SmartHire <span>AI</span></div>'
-        '<div class="side-caption">TALENT INTELLIGENCE PLATFORM</div></div>',
+        '<div class="side-caption">INTELLIGENT CV &amp; INTERNSHIP MATCHING SYSTEM</div></div>',
         unsafe_allow_html=True,
     )
     st.markdown('<div class="side-label">WORKSPACE</div>', unsafe_allow_html=True)
@@ -438,7 +440,7 @@ with st.sidebar:
     st.session_state.page = page
     st.markdown(
         '<div class="sidebar-note"><strong>SMARTER REVIEW</strong><br>'
-        'A structured way to compare resume content with role requirements '
+        'A smarter way to compare student CVs with internship requirements '
         'using text-based machine learning.</div>',
         unsafe_allow_html=True,
     )
@@ -449,12 +451,12 @@ if page == "Overview":
     with hero_left:
         st.markdown(
             '<div style="padding:24px 0 8px">'
-            '<span class="hero-stamp">✦ CAREER INTELLIGENCE, REIMAGINED</span>'
-            '<div class="page-heading" style="margin-top:20px">Find the right fit.<br>'
-            '<span style="color:#789B5D">See the potential.</span></div>'
-            '<p class="page-lead">SmartHire AI brings resume content, job requirements '
-            'and machine-learning similarity into one clear review experience. '
-            'Explore skills, compare profiles and make the information easier to understand.</p>'
+            '<span class="hero-stamp">✦ CV &amp; INTERNSHIP MATCHING</span>'
+            '<div class="page-heading" style="margin-top:20px">Find internships<br>'
+            '<span style="color:#789B5D">that match your skills.</span></div>'
+            '<p class="page-lead">Upload a student CV, add an internship description and discover '
+            'how closely the skills and experience align. SmartHire AI uses machine learning '
+            'to show a clear match score, matched skills and skills to strengthen.</p>'
             '</div>',
             unsafe_allow_html=True,
         )
@@ -463,14 +465,14 @@ if page == "Overview":
             st.session_state.main_navigation = "Resume Studio"
             st.rerun()
         st.markdown(
-            '<div style="margin-top:18px"><span class="pill">Resume analysis</span>'
-            '<span class="pill">TF-IDF matching</span><span class="pill">Skill review</span></div>',
+            '<div style="margin-top:18px"><span class="pill">Student CV analysis</span>'
+            '<span class="pill">Internship matching</span><span class="pill">Skill gap review</span></div>',
             unsafe_allow_html=True,
         )
     with hero_right:
         st.markdown(
             f'<div class="image-frame"><img class="hero-photo" src="{HERO_IMAGE}" '
-            'alt="Professionals collaborating in a modern workplace"></div>',
+            'alt="University students collaborating on career preparation"></div>',
             unsafe_allow_html=True,
         )
 
@@ -498,13 +500,13 @@ if page == "Overview":
                 unsafe_allow_html=True,
             )
 
-    section_heading("THE PLATFORM", "A clearer way to review candidate information",
-                    "A fresh workflow designed around the actual capabilities of the ML model.")
+    section_heading("THE PLATFORM", "A smarter path to internship alignment",
+                    "Understand how a student CV compares with the requirements of a target internship.")
     feature_cols = st.columns(3, gap="medium")
     feature_data = [
-        ("01", "Resume intelligence", "Extract readable content from PDF, DOCX and TXT resumes.", "DOCUMENT REVIEW"),
-        ("02", "Role alignment", "Compare resume text with the job description using TF-IDF and cosine similarity.", "TEXT SIMILARITY"),
-        ("03", "Skills visibility", "Identify listed skills present in both documents and skills to review.", "SKILLS COMPARISON"),
+        ("01", "Student CV analysis", "Extract readable education, experience and skills text from PDF, DOCX and TXT CVs.", "CV REVIEW"),
+        ("02", "Internship alignment", "Compare the CV with a target internship description using TF-IDF and cosine similarity.", "MATCH SCORE"),
+        ("03", "Skill gap insights", "See listed skills found in the CV and requirements that may need further development.", "SKILL REVIEW"),
     ]
     for col, (num, title, copy, tag) in zip(feature_cols, feature_data):
         with col:
@@ -516,13 +518,13 @@ if page == "Overview":
                 unsafe_allow_html=True,
             )
 
-    section_heading("HOW IT FLOWS", "From document to useful insight")
+    section_heading("INTERNSHIP MATCHING FLOW", "From student CV to match insights")
     steps = st.columns(4, gap="small")
     workflow = [
-        ("01", "Upload", "Add a supported resume file."),
-        ("02", "Describe", "Paste the target job requirements."),
-        ("03", "Analyze", "Calculate text similarity and compare skills."),
-        ("04", "Explore", "Review similar dataset profiles."),
+        ("01", "Upload CV", "Add your student CV in PDF, DOCX or TXT format."),
+        ("02", "Add internship", "Paste the internship description and required skills."),
+        ("03", "Match", "Calculate text similarity and review matched skills."),
+        ("04", "Improve", "Use missing-skill insights to guide your preparation."),
     ]
     for col, (number, title, copy) in zip(steps, workflow):
         with col:
@@ -538,11 +540,11 @@ if page == "Overview":
 
 # ------------------------- RESUME STUDIO -------------------------
 elif page == "Resume Studio":
-    st.markdown('<div class="eyebrow">CANDIDATE WORKSPACE / 01</div>', unsafe_allow_html=True)
-    st.markdown('<div class="page-heading">Resume <span style="color:#789B5D">Studio.</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="eyebrow">STUDENT WORKSPACE / 01</div>', unsafe_allow_html=True)
+    st.markdown('<div class="page-heading">CV &amp; Internship <span style="color:#789B5D">Match Studio.</span></div>', unsafe_allow_html=True)
     st.markdown(
-        '<p class="page-lead">Upload a candidate resume and define the role. '
-        'SmartHire will compare the text, highlight listed skills and retrieve related dataset profiles.</p>',
+        '<p class="page-lead">Upload a student CV and paste the description of the internship you are interested in. '
+        'SmartHire AI compares the text, highlights matched skills and shows relevant profile similarities from its CV dataset.</p>',
         unsafe_allow_html=True,
     )
     if not project_ready:
@@ -552,13 +554,13 @@ elif page == "Resume Studio":
         upload_col, job_col = st.columns([0.9, 1.1], gap="large")
         with upload_col:
             st.markdown(
-                '<div class="surface"><div class="mini-label">STEP 01 / CANDIDATE FILE</div>'
-                '<h3 style="margin:8px 0">Add a resume</h3>'
+                '<div class="surface"><div class="mini-label">STEP 01 / STUDENT CV</div>'
+                '<h3 style="margin:8px 0">Upload your CV</h3>'
                 '<p style="font-size:12px">Accepted formats: PDF, DOCX and TXT.</p></div>',
                 unsafe_allow_html=True,
             )
             uploaded_file = st.file_uploader(
-                "Choose candidate resume",
+                "Choose student CV",
                 type=["pdf", "docx", "txt"],
                 help="Upload a text-based resume for analysis.",
             )
@@ -566,23 +568,23 @@ elif page == "Resume Studio":
                 st.success(f"Ready to analyze: {uploaded_file.name}")
         with job_col:
             st.markdown(
-                '<div class="surface"><div class="mini-label">STEP 02 / TARGET ROLE</div>'
-                '<h3 style="margin:8px 0">Define the opportunity</h3>'
-                '<p style="font-size:12px">Include role responsibilities and required skills for a more meaningful comparison.</p></div>',
+                '<div class="surface"><div class="mini-label">STEP 02 / TARGET INTERNSHIP</div>'
+                '<h3 style="margin:8px 0">Add internship details</h3>'
+                '<p style="font-size:12px">Include the internship role, responsibilities, eligibility and required skills.</p></div>',
                 unsafe_allow_html=True,
             )
             job_description = st.text_area(
-                "Job description",
+                "Internship description",
                 height=205,
-                placeholder="Paste the job summary, responsibilities and required skills here...",
+                placeholder="Paste the internship summary, responsibilities, eligibility and required skills here...",
             )
 
-        analyze = st.button("Run resume analysis  →", type="primary", use_container_width=True)
+        analyze = st.button("Run internship match analysis  →", type="primary", use_container_width=True)
         if analyze:
             if uploaded_file is None:
                 st.warning("Please upload a resume first.")
             elif not job_description.strip():
-                st.warning("Please enter a job description.")
+                st.warning("Please enter an internship description.")
             else:
                 try:
                     with st.spinner("Extracting resume text and running the ML comparison..."):
@@ -598,14 +600,14 @@ elif page == "Resume Studio":
                             similarity_percent = round(similarity * 100, 2)
 
                             st.divider()
-                            section_heading("ANALYSIS REPORT", "Candidate alignment overview",
-                                            "This is a text-similarity measure, not a hiring probability.")
+                            section_heading("INTERNSHIP MATCH REPORT", "Your CV-to-internship alignment",
+                                            "This is a text-similarity measure, not a selection probability.")
                             result_a, result_b = st.columns([0.72, 1.28], gap="large")
                             with result_a:
                                 st.markdown(
                                     f'<div class="surface-green"><div class="mini-label" style="color:#C9F27A">TEXT SIMILARITY</div>'
                                     f'<div style="font:800 54px Manrope;color:white;margin:12px 0">{similarity_percent}%</div>'
-                                    f'<p>Similarity between the uploaded resume and the supplied job description.</p></div>',
+                                    f'<p>Similarity between your uploaded CV and the internship description you provided.</p></div>',
                                     unsafe_allow_html=True,
                                 )
                                 st.progress(min(max(similarity, 0.0), 1.0))
@@ -642,8 +644,8 @@ elif page == "Resume Studio":
                             )
                             category_col = find_column(df, ["category"])
                             if resume_col is not None and category_col is not None:
-                                section_heading("DATASET DISCOVERY", "Related resume profiles",
-                                                "Top records ranked by similarity to the uploaded resume.")
+                                section_heading("CV DATASET INSIGHTS", "Similar CV profiles",
+                                                "These are similar resume records from the connected dataset, not live internship vacancies.")
                                 profile_scores = cosine_similarity(resume_vector, tfidf_matrix).flatten()
                                 top_indices = profile_scores.argsort()[-5:][::-1]
                                 results = df.iloc[top_indices][[category_col]].copy()
@@ -665,14 +667,14 @@ elif page == "How It Works":
     st.markdown('<div class="eyebrow">METHOD / 02</div>', unsafe_allow_html=True)
     st.markdown('<div class="page-heading">Behind the <span style="color:#789B5D">match.</span></div>', unsafe_allow_html=True)
     st.markdown(
-        '<p class="page-lead">The application combines document text extraction, text preparation '
-        'and vector similarity to support a structured review.</p>',
+        '<p class="page-lead">See how SmartHire AI processes a student CV and a target internship description '
+        'to produce a text-based match score and skill comparison.</p>',
         unsafe_allow_html=True,
     )
     st.markdown(
         f'<div class="image-frame" style="margin-top:22px;aspect-ratio:16/7;max-height:320px">'
         f'<img class="hero-photo" style="min-height:0;max-height:none" src="{ANALYSIS_IMAGE}" '
-        'alt="Team reviewing information together"></div>',
+        'alt="Professionals discussing candidate and career opportunities"></div>',
         unsafe_allow_html=True,
     )
     method_items = [
@@ -707,25 +709,25 @@ elif page == "Project Details":
     st.markdown('<div class="eyebrow">ABOUT SMART HIRE AI / PROJECT INFORMATION</div>', unsafe_allow_html=True)
     st.markdown('<div class="page-heading">Built for clearer <span style="color:#789B5D">decisions.</span></div>', unsafe_allow_html=True)
     st.markdown(
-        '<p class="page-lead">SmartHire AI is an academic machine-learning project focused on '
-        'resume text analysis, skills comparison and similar-profile exploration.</p>',
+        '<p class="page-lead">SmartHire AI – Intelligent CV &amp; Internship Matching System is an academic machine-learning project that helps students compare their CV content with internship requirements and understand their skill alignment.'
+        '</p>',
         unsafe_allow_html=True,
     )
     detail_left, detail_right = st.columns([1, 1], gap="large")
     with detail_left:
         st.markdown(
             '<div class="surface"><div class="mini-label">PROJECT PURPOSE</div>'
-            '<h3 style="margin:10px 0">A structured resume review experience</h3>'
-            '<p style="font-size:13px;line-height:1.8">The platform helps compare resume content with a '
-            'specific job description, review a predefined skills list and explore related profiles '
-            'from the connected resume dataset.</p></div>',
+            '<h3 style="margin:10px 0">A focused internship matching experience</h3>'
+            '<p style="font-size:13px;line-height:1.8">The platform compares a student CV with a target internship description, calculates text similarity, checks a predefined skills list and explores related CV profiles from the connected dataset. It does not currently fetch live internship vacancies.'
+            ''
+            '</p></div>',
             unsafe_allow_html=True,
         )
     with detail_right:
         st.markdown(
             f'<div class="image-frame" style="aspect-ratio:5/4">'
             f'<img class="hero-photo" style="min-height:0;max-height:none" src="{ABOUT_IMAGE}" '
-            'alt="Modern collaborative office"></div>',
+            'alt="Students collaborating on study and career development"></div>',
             unsafe_allow_html=True,
         )
     section_heading("TECHNOLOGY", "Application components")
