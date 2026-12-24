@@ -56,7 +56,10 @@ st.markdown(
     }
 
     .stApp {
-        background: var(--canvas);
+        background:
+          linear-gradient(rgba(244,247,249,0.94), rgba(244,247,249,0.97)),
+          url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85")
+          center / cover fixed;
         color: var(--ink);
     }
 
@@ -284,6 +287,67 @@ st.markdown(
         margin-bottom: 15px;
     }
 
+    .feature-card {
+        overflow: hidden;
+        padding: 0 0 22px 0;
+        transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 34px rgba(16,40,63,.11);
+    }
+    .feature-card .feature-image {
+        display: block;
+        width: 100%;
+        height: 175px;
+        object-fit: cover;
+        margin: 0 0 20px 0;
+    }
+    .feature-card .feature-index,
+    .feature-card h3,
+    .feature-card p {
+        margin-left: 22px;
+        margin-right: 22px;
+    }
+    .feature-card .feature-index { margin-bottom: 10px; }
+    .feature-card h3 { margin-top: 0; }
+
+    .hero-photo {
+        min-height: 410px;
+        width: 100%;
+        border-radius: 24px;
+        overflow: hidden;
+        position: relative;
+        background:
+          linear-gradient(180deg, rgba(13,39,59,.03), rgba(13,39,59,.32)),
+          url("https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1100&q=90")
+          center / cover;
+        box-shadow: 0 22px 48px rgba(16,40,63,.16);
+    }
+    .hero-photo-caption {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 22px;
+        padding: 18px 20px;
+        border: 1px solid rgba(255,255,255,.35);
+        border-radius: 15px;
+        background: rgba(16,40,63,.76);
+        backdrop-filter: blur(8px);
+        color: white;
+    }
+    .hero-photo-caption strong {
+        display: block;
+        color: white;
+        font: 800 18px 'Manrope', sans-serif;
+        margin-bottom: 5px;
+    }
+    .hero-photo-caption span {
+        color: #E3EEF2;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
     .callout {
         background: linear-gradient(110deg, #10283F, #1B5262);
         border-radius: 19px;
@@ -306,11 +370,12 @@ st.markdown(
 
     /* Analyzer */
     .page-intro {
-        background: #FFFFFF;
-        border: 1px solid var(--line);
+        background: rgba(255,255,255,.94);
+        border: 1px solid rgba(229,235,240,.9);
         border-radius: 17px;
         padding: 25px 28px;
         margin: 12px 0 22px;
+        box-shadow: 0 10px 30px rgba(16,40,63,.045);
     }
 
     .page-intro p {
@@ -616,27 +681,17 @@ if selected_page == "Home":
             st.rerun()
 
     with hero_visual:
-        if HERO_IMAGE.exists():
-            st.image(
-                str(HERO_IMAGE),
-                use_container_width=True,
-            )
-        else:
-            st.markdown(
-                """
-                <div class="hero-panel">
-                    <div class="eyebrow" style="color:#9EDBD3;">
-                        SMARTER TALENT INSIGHTS
-                    </div>
-                    <h3>Clarity in every application.</h3>
-                    <p>
-                        Review resume relevance, compare skills and
-                        explore candidate profiles through text similarity.
-                    </p>
+        st.markdown(
+            """
+            <div class="hero-photo">
+                <div class="hero-photo-caption">
+                    <strong>People. Potential. Possibility.</strong>
+                    <span>A clearer, more structured way to review career opportunities.</span>
                 </div>
-                """,
-                unsafe_allow_html=True,
-            )
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     st.markdown(
         '<div class="section-kicker">AT A GLANCE</div>'
@@ -688,26 +743,30 @@ if selected_page == "Home":
             "01",
             "Resume Evaluation",
             "Compare resume text with a job description using text similarity.",
+            "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85",
         ),
         (
             "02",
             "Skills Comparison",
             "Review listed skills that appear in both the resume and job requirements.",
+            "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85",
         ),
         (
             "03",
             "Candidate Matching",
             "Explore similar dataset records using TF-IDF and cosine similarity.",
+            "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85",
         ),
     ]
 
-    for column, (number, title, description) in zip(
+    for column, (number, title, description, image_url) in zip(
         feature_columns, feature_items
     ):
         with column:
             st.markdown(
                 f"""
                 <div class="feature-card">
+                    <img class="feature-image" src="{image_url}" alt="{title}">
                     <div class="feature-index">FEATURE {number}</div>
                     <h3>{title}</h3>
                     <p>{description}</p>
