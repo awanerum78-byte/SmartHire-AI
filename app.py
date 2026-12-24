@@ -662,8 +662,6 @@ if selected_page == "Home":
             Candidate Matching
         </p>
         """, unsafe_allow_html=True)
-
-    with hero_right:
     with hero_right:
         st.image(
             "professional_woman.png",
