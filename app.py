@@ -38,7 +38,7 @@ SKLEARN_IMAGE = "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?au
 FEEDBACK_IMAGE = "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85"
 FOOTER_IMAGE = "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=85"
 UPLOAD_CV_IMAGE = "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=85"
-INTERNSHIP_IMAGE = "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=85"
+INTERNSHIP_IMAGE = "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=95"
 
 # ------------------------- DESIGN SYSTEM -------------------------
 st.markdown(
@@ -176,8 +176,8 @@ st.markdown(
         object-fit: contain; object-position: center center; display: block;
         border-radius: 24px;
     }
-    .studio-image { width:100%; height:190px; margin:12px 0 14px; overflow:hidden; border-radius:18px; border:1px solid var(--line); background:#F7EAF0; }
-    .studio-image img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 28%; }
+    .studio-image { width:100%; height:230px; margin:12px 0 14px; overflow:hidden; border-radius:18px; border:1px solid var(--line); background:#F7EAF0; box-shadow:0 12px 28px rgba(73,42,64,.08); }
+    .studio-image img { width:100%; height:100%; display:block; object-fit:cover; object-position:center center; }
     .content-photo {
         width: 100%; height: 260px; object-fit: cover;
         object-position: center 18%; display: block;
@@ -309,6 +309,37 @@ st.markdown(
     .stButton > button[kind="secondary"] {
         background: white !important; color: var(--forest) !important;
     }
+
+    /* Resume Studio: readable internship description field */
+    [data-testid="stTextArea"] label,
+    [data-testid="stTextArea"] label p {
+        color: #56364D !important;
+        font-weight: 700 !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stTextArea"] textarea {
+        background: rgba(255,255,255,.96) !important;
+        color: #352535 !important;
+        -webkit-text-fill-color: #352535 !important;
+        border: 1px solid #D8B7C9 !important;
+        border-radius: 15px !important;
+        font-size: 14px !important;
+        line-height: 1.65 !important;
+        padding: 14px 16px !important;
+        caret-color: #8E526F !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stTextArea"] textarea::placeholder {
+        color: #806B79 !important;
+        -webkit-text-fill-color: #806B79 !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stTextArea"] textarea:focus {
+        border-color: #A85F83 !important;
+        box-shadow: 0 0 0 3px rgba(168,95,131,.14) !important;
+        outline: none !important;
+    }
+
     .stTextInput input, .stTextArea textarea, .stSelectbox [data-baseweb="select"] {
         background: white !important; border: 1px solid #EBDCE4 !important;
         border-radius: 12px !important; color: var(--ink) !important;
@@ -385,7 +416,7 @@ st.markdown(
     .workflow-step { border-radius:19px;padding:20px;min-height:160px;box-shadow:0 9px 24px rgba(73,42,64,.045); }
     .workflow-step strong { font-size:16px; }
     .tech-card { border-radius:23px;box-shadow:0 12px 30px rgba(73,42,64,.06); }
-    .tech-card img { height:185px; }
+    .tech-card img { height:205px; width:100%; object-fit:cover; object-position:center center; display:block; }
     .project-overview-banner { min-height:285px;border-radius:28px;padding:36px;background-position:center 38%; }
     .project-overview-banner h2 { font-size:clamp(28px,3.5vw,44px);letter-spacing:-1.4px; }
     .feedback-glass-note { border-radius:24px;padding:25px;background:linear-gradient(120deg,rgba(255,255,255,.86),rgba(249,234,241,.78)),url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85") center/cover; }
