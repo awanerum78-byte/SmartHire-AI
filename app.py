@@ -728,17 +728,17 @@ if page == "Overview":
     steps = st.columns(4, gap="small")
     workflow = [
         ("01", "Upload CV", "Add your student CV in PDF, DOCX or TXT format.",
-         "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=85",
-         "Student preparing a CV document"),
+         "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85",
+         "The exact CV Records image used above"),
         ("02", "Add internship", "Paste the internship description and required skills.",
-         "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85",
-         "Professional team discussing an internship opportunity"),
+         "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85",
+         "The exact Categories image used above"),
         ("03", "Match", "Calculate text similarity and review matched skills.",
-         "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=85",
-         "Team reviewing information and analysis"),
+         "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=85",
+         "The exact TF-IDF Features image used above"),
         ("04", "Improve", "Use missing-skill insights to guide your preparation.",
-         "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=85",
-         "Planning and organizing professional goals"),
+         "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85",
+         "The exact CV Records image used above"),
     ]
     for col, (number, title, copy, image_url, image_alt) in zip(steps, workflow):
         with col:
