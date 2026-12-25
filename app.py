@@ -31,6 +31,12 @@ MATRIX_FILE = "SmartHire_TFIDF_Matrix.pkl"
 HERO_IMAGE = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1500&q=85"
 ANALYSIS_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
 ABOUT_IMAGE = "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85"
+PROJECT_OVERVIEW_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85"
+STREAMLIT_IMAGE = "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85"
+PANDAS_IMAGE = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85"
+SKLEARN_IMAGE = "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85"
+FEEDBACK_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+FOOTER_IMAGE = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=85"
 
 # ------------------------- DESIGN SYSTEM -------------------------
 st.markdown(
@@ -164,7 +170,7 @@ st.markdown(
     .hero-photo {
         width: 100%; height: 100%; min-height: 280px;
         max-height: 430px; object-fit: cover;
-        object-position: center center; display: block;
+        object-position: center 24%; display: block;
         border-radius: 24px;
         box-shadow: 0 24px 50px rgba(16,45,40,.12);
     }
@@ -173,11 +179,55 @@ st.markdown(
         object-position: center center; display: block;
         border-radius: 20px; border: 1px solid var(--line);
     }
+    /* Preserve the six stage image layout; only the lead photo avoids face cropping. */
     [data-testid="stImage"] img {
         width: 100%; height: 320px; object-fit: cover; object-position: center;
         border-radius: 24px; border: 1px solid var(--line);
         box-shadow: 0 18px 42px rgba(16,45,40,.10);
     }
+    [data-testid="stImage"]:has(img[src*="photo-1522202176988-66273c2fd55f"]) img {
+        height: auto; max-height: 460px; object-fit: contain;
+        object-position: center center; background: #E8EDE5;
+    }
+    .project-overview-banner {
+        min-height: 235px; border-radius: 24px; overflow: hidden; margin: 22px 0 28px;
+        display: flex; align-items: end; padding: 28px;
+        background-image: linear-gradient(90deg, rgba(13,39,33,.86), rgba(13,39,33,.18)),
+                          url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85");
+        background-size: cover; background-position: center 32%;
+        box-shadow: 0 18px 42px rgba(16,45,40,.12);
+    }
+    .project-overview-banner h2 { color: white; font: 800 clamp(24px,3vw,38px) Manrope; margin: 0 0 7px; }
+    .project-overview-banner p { color: #E7F0E8; max-width: 620px; margin: 0; line-height: 1.7; }
+    .tech-card { overflow: hidden; padding: 0; }
+    .tech-card img { display:block; width:100%; height:145px; object-fit:cover; }
+    .tech-card-copy { padding:18px 20px 21px; }
+    .feedback-glass-note {
+        border: 1px solid rgba(255,255,255,.68); border-radius: 18px; padding: 18px 20px;
+        background: linear-gradient(120deg, rgba(255,255,255,.72), rgba(238,245,232,.58)),
+                    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85") center/cover;
+        backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(16,45,40,.07);
+    }
+    div[data-testid="stForm"]:has(input[aria-label="Your name"]) {
+        background: rgba(255,255,255,.52) !important; backdrop-filter: blur(14px);
+        border: 1px solid rgba(255,255,255,.82) !important; border-radius: 20px !important;
+        padding: 20px !important; box-shadow: 0 14px 38px rgba(16,45,40,.07) !important;
+    }
+    div[data-testid="stForm"]:has(input[aria-label="Your name"]) input,
+    div[data-testid="stForm"]:has(textarea[aria-label="Your feedback"]) textarea {
+        background: rgba(255,255,255,.66) !important; backdrop-filter: blur(8px);
+        border-color: rgba(189,205,188,.78) !important;
+    }
+    .footer-visual {
+        margin-top: 44px; min-height: 175px; border-radius: 22px; padding: 27px 30px;
+        display:flex; flex-direction:column; justify-content:center;
+        background-image: linear-gradient(90deg, rgba(12,40,34,.91), rgba(12,40,34,.46)),
+                          url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=85");
+        background-size:cover; background-position:center 38%; color:#EAF2E9;
+        box-shadow: 0 18px 42px rgba(16,45,40,.12);
+    }
+    .footer-visual strong { color:white; font:800 22px Manrope; }
+    .footer-visual p { color:#E2EDE4; margin:6px 0 0; font-size:12px; line-height:1.7; }
     .hero-stamp {
         display: inline-block; background: var(--lime); color: var(--forest-deep);
         border-radius: 30px; padding: 8px 13px; font-size: 10px;
@@ -362,9 +412,10 @@ def section_heading(kicker, title, copy=""):
 
 def footer():
     st.markdown(
-        '<div class="footer"><strong>SmartHire AI</strong><br>'
-        'Intelligent CV &amp; Internship Matching System<br>Student CV analysis · Internship description matching · Skills comparison'
-        '<br>Machine-learning decision support. Match scores are guidance, not selection decisions.</div>',
+        '<div class="footer-visual"><strong>SmartHire AI</strong>'
+        '<p>Intelligent CV &amp; Internship Matching System<br>'
+        'Student CV analysis · Internship description matching · Skills comparison<br>'
+        'Machine-learning decision support. Match scores are guidance, not selection decisions.</p></div>',
         unsafe_allow_html=True,
     )
 
@@ -678,7 +729,7 @@ elif page == "How It Works":
     # Render through Streamlit's image component instead of a raw HTML img tag.
     # This is more reliable on Streamlit Cloud and avoids a broken-image placeholder.
     st.image(
-        ANALYSIS_IMAGE,
+        ABOUT_IMAGE,
         use_container_width=True,
         output_format="auto",
     )
@@ -725,6 +776,12 @@ elif page == "Project Details":
         '</p>',
         unsafe_allow_html=True,
     )
+    st.markdown(
+        '<div class="project-overview-banner"><div><h2>Technology with a clear purpose.</h2>'
+        '<p>A focused student project combining Python, data processing and machine-learning methods '
+        'to make CV-to-internship comparison easier to understand.</p></div></div>',
+        unsafe_allow_html=True,
+    )
     detail_left, detail_right = st.columns([1, 1], gap="large")
     with detail_left:
         st.markdown(
@@ -745,34 +802,40 @@ elif page == "Project Details":
     section_heading("TECHNOLOGY", "Application components")
     tech_cols = st.columns(3, gap="medium")
     tech = [
-        ("Streamlit + Python", "Application interface and backend workflow."),
-        ("Pandas + Hugging Face", "Dataset loading and model asset retrieval."),
-        ("Scikit-learn", "TF-IDF vectorization and cosine similarity."),
+        ("Streamlit + Python", "Application interface and backend workflow.", STREAMLIT_IMAGE, "Application layer"),
+        ("Pandas + Hugging Face", "Dataset loading, tabular data handling and model asset retrieval.", PANDAS_IMAGE, "Data layer"),
+        ("Scikit-learn", "TF-IDF vectorization and cosine similarity calculations.", SKLEARN_IMAGE, "Machine-learning layer"),
     ]
-    for col, (title, copy) in zip(tech_cols, tech):
+    for col, (title, copy, image_url, label) in zip(tech_cols, tech):
         with col:
             st.markdown(
-                f'<div class="surface" style="min-height:135px"><div class="feature-title">{title}</div>'
-                f'<div class="feature-copy">{copy}</div></div>',
+                f'<div class="surface tech-card"><img src="{image_url}" alt="{label} technology visual">'
+                f'<div class="tech-card-copy"><div class="mini-label">{label.upper()}</div>'
+                f'<div class="feature-title">{title}</div><div class="feature-copy">{copy}</div></div></div>',
                 unsafe_allow_html=True,
             )
     section_heading("CONTACT & FEEDBACK", "Share project feedback")
-    st.markdown(
-        '<div class="surface"><p style="font-size:12px">This demonstration form validates the entered fields '
-        'but does not send or store messages.</p></div>',
-        unsafe_allow_html=True,
-    )
-    with st.form("project_feedback_form", clear_on_submit=False):
-        name = st.text_input("Your name")
-        email = st.text_input("Your email")
-        message = st.text_area("Your feedback", height=130)
-        submitted = st.form_submit_button("Submit feedback", use_container_width=True)
-        if submitted:
-            if not name.strip() or not email.strip() or not message.strip():
-                st.warning("Please complete all fields.")
-            elif not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email.strip()):
-                st.warning("Please enter a valid email address.")
-            else:
-                st.success("Thank you. This is a demonstration form; no message was sent or stored.")
+    feedback_left, feedback_right = st.columns([0.92, 1.08], gap="large", vertical_alignment="center")
+    with feedback_left:
+        st.markdown(
+            '<div class="feedback-glass-note"><div class="mini-label">SHARE YOUR THOUGHTS</div>'
+            '<h3 style="color:#173D35;margin:9px 0">Your feedback helps shape the next version.</h3>'
+            '<p style="font-size:12px;line-height:1.8;color:#52645A">This is a demonstration form. '
+            'It checks the fields and shows a confirmation message, but does not send or store submissions.</p>'
+            '</div>', unsafe_allow_html=True,
+        )
+    with feedback_right:
+        with st.form("project_feedback_form", clear_on_submit=False):
+            name = st.text_input("Your name")
+            email = st.text_input("Your email")
+            message = st.text_area("Your feedback", height=130)
+            submitted = st.form_submit_button("Submit feedback", use_container_width=True)
+            if submitted:
+                if not name.strip() or not email.strip() or not message.strip():
+                    st.warning("Please complete all fields.")
+                elif not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email.strip()):
+                    st.warning("Please enter a valid email address.")
+                else:
+                    st.success("Thank you. This is a demonstration form; no message was sent or stored.")
 
 footer()
