@@ -682,15 +682,26 @@ if page == "Overview":
                     "Figures are read from the connected dataset and saved TF-IDF model.")
     metric_cols = st.columns(3, gap="medium")
     metrics = [
-        (metric_cols[0], "CV RECORDS", f"{total_records:,}", "Connected resume dataset"),
-        (metric_cols[1], "CATEGORIES", f"{category_count:,}", "Distinct dataset categories"),
-        (metric_cols[2], "TF-IDF FEATURES", f"{feature_count:,}", "Model vocabulary dimensions"),
+        (metric_cols[0], "CV RECORDS", f"{total_records:,}", "Connected resume dataset",
+         "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85",
+         "Organized CV records and documents"),
+        (metric_cols[1], "CATEGORIES", f"{category_count:,}", "Distinct dataset categories",
+         "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85",
+         "Career data organized into categories"),
+        (metric_cols[2], "TF-IDF FEATURES", f"{feature_count:,}", "Model vocabulary dimensions",
+         "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=85",
+         "Data analysis and machine learning"),
     ]
-    for col, label, value, caption in metrics:
+    for col, label, value, caption, image_url, image_alt in metrics:
         with col:
             st.markdown(
-                f'<div class="surface"><div class="mini-label">{label}</div>'
-                f'<div class="big-number">{value}</div><div class="stat-caption">{caption}</div></div>',
+                f'<div class="surface" style="padding:0;overflow:hidden;min-height:315px">'
+                f'<img src="{image_url}" alt="{image_alt}" '
+                f'style="display:block;width:100%;height:145px;object-fit:cover;object-position:center">'
+                f'<div style="padding:20px 22px 23px">'
+                f'<div class="mini-label">{label}</div>'
+                f'<div class="big-number">{value}</div><div class="stat-caption">{caption}</div>'
+                f'</div></div>',
                 unsafe_allow_html=True,
             )
 
@@ -716,16 +727,28 @@ if page == "Overview":
     section_heading("INTERNSHIP MATCHING FLOW", "From student CV to match insights")
     steps = st.columns(4, gap="small")
     workflow = [
-        ("01", "Upload CV", "Add your student CV in PDF, DOCX or TXT format."),
-        ("02", "Add internship", "Paste the internship description and required skills."),
-        ("03", "Match", "Calculate text similarity and review matched skills."),
-        ("04", "Improve", "Use missing-skill insights to guide your preparation."),
+        ("01", "Upload CV", "Add your student CV in PDF, DOCX or TXT format.",
+         "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=85",
+         "Student preparing a CV document"),
+        ("02", "Add internship", "Paste the internship description and required skills.",
+         "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85",
+         "Professional team discussing an internship opportunity"),
+        ("03", "Match", "Calculate text similarity and review matched skills.",
+         "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=85",
+         "Team reviewing information and analysis"),
+        ("04", "Improve", "Use missing-skill insights to guide your preparation.",
+         "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=85",
+         "Planning and organizing professional goals"),
     ]
-    for col, (number, title, copy) in zip(steps, workflow):
+    for col, (number, title, copy, image_url, image_alt) in zip(steps, workflow):
         with col:
             st.markdown(
-                f'<div class="workflow-step"><b>STEP {number}</b>'
-                f'<strong>{title}</strong><span>{copy}</span></div>',
+                f'<div class="workflow-step" style="padding:0;overflow:hidden;min-height:300px">'
+                f'<img src="{image_url}" alt="{image_alt}" '
+                f'style="display:block;width:100%;height:145px;object-fit:cover;object-position:center">'
+                f'<div style="padding:16px 17px 19px">'
+                f'<b>STEP {number}</b><strong>{title}</strong><span>{copy}</span>'
+                f'</div></div>',
                 unsafe_allow_html=True,
             )
 
