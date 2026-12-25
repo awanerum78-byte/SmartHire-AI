@@ -29,7 +29,7 @@ MATRIX_FILE = "SmartHire_TFIDF_Matrix.pkl"
 
 # Fresh professional photography references
 HERO_IMAGE = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1500&q=85"
-ANALYSIS_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+ANALYSIS_IMAGE = "https://www.google.com/search?tbnid=Ie2juRJarGw9YM&tbnh=0&tbnw=0&client=ms-android-xiaomi-terr1"
 ABOUT_IMAGE = "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85"
 
 # ------------------------- DESIGN SYSTEM -------------------------
