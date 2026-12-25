@@ -27,16 +27,18 @@ DATA_FILE = "SmartHire_Cleaned_Dataset.csv"
 VECTORIZER_FILE = "SmartHire_TFIDF_Vectorizer.pkl"
 MATRIX_FILE = "SmartHire_TFIDF_Matrix.pkl"
 
-# Fresh professional photography references
+# Distinct professional photography references (no section reuses another section's image)
 HERO_IMAGE = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1500&q=85"
-ANALYSIS_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+HOW_WORKS_IMAGE = "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85"
 ABOUT_IMAGE = "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85"
-PROJECT_OVERVIEW_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85"
+PROJECT_OVERVIEW_IMAGE = "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85"
 STREAMLIT_IMAGE = "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85"
 PANDAS_IMAGE = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85"
 SKLEARN_IMAGE = "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85"
-FEEDBACK_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
-FOOTER_IMAGE = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=85"
+FEEDBACK_IMAGE = "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85"
+FOOTER_IMAGE = "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=85"
+UPLOAD_CV_IMAGE = "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=85"
+INTERNSHIP_IMAGE = "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=85"
 
 # ------------------------- DESIGN SYSTEM -------------------------
 st.markdown(
@@ -45,16 +47,16 @@ st.markdown(
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
     :root {
-        --forest: #173D35;
-        --forest-deep: #102D28;
-        --lime: #C9F27A;
-        --lime-soft: #EAF5D8;
-        --paper: #F5F6F0;
+        --forest: #8E526F;
+        --forest-deep: #60384F;
+        --lime: #F3D7E3;
+        --lime-soft: #FBEAF1;
+        --paper: #FFF8FB;
         --white: #FFFFFF;
         --ink: #18231F;
-        --muted: #748078;
-        --line: #E1E7DF;
-        --orange: #E58A58;
+        --muted: #81717B;
+        --line: #EBDCE4;
+        --orange: #C58AA5;
     }
 
     html, body, [class*="css"] {
@@ -65,7 +67,7 @@ st.markdown(
         background: var(--paper);
         background-image:
             radial-gradient(circle at 90% 4%, rgba(201,242,122,.18), transparent 24%),
-            linear-gradient(180deg, #F7F8F3 0%, #F1F4ED 100%);
+            linear-gradient(180deg, #FFF9FC 0%, #FFF4F8 100%);
     }
     [data-testid="stHeader"] { background: rgba(245,246,240,.88); }
     [data-testid="stToolbar"] { right: 1rem; }
@@ -80,7 +82,7 @@ st.markdown(
         border-right: 0;
     }
     section[data-testid="stSidebar"] > div { padding: 1.4rem 1rem; }
-    section[data-testid="stSidebar"] * { color: #F3F7EF; }
+    section[data-testid="stSidebar"] * { color: #FFF8FB; }
     .side-brand {
         padding: 12px 10px 26px;
         border-bottom: 1px solid rgba(255,255,255,.14);
@@ -95,13 +97,13 @@ st.markdown(
     }
     .side-name { font: 800 22px Manrope; color: white; letter-spacing: -.8px; }
     .side-name span { color: var(--lime); }
-    .side-caption { color: #AFC1B7; font-size: 9px; letter-spacing: 2px; margin-top: 5px; }
+    .side-caption { color: #D8B9C9; font-size: 9px; letter-spacing: 2px; margin-top: 5px; }
     .side-label {
-        color: #AFC1B7; font-size: 9px; font-weight: 800;
+        color: #D8B9C9; font-size: 9px; font-weight: 800;
         letter-spacing: 2px; margin: 22px 10px 9px;
     }
     section[data-testid="stSidebar"] [data-testid="stRadio"] label {
-        color: #EAF1EA !important; font-weight: 600;
+        color: #F8EAF1 !important; font-weight: 600;
         padding: 7px 3px;
     }
     section[data-testid="stSidebar"] [data-testid="stRadio"] > div { gap: 8px; }
@@ -111,7 +113,7 @@ st.markdown(
     .sidebar-note {
         margin-top: 30px; padding: 15px;
         border: 1px solid rgba(255,255,255,.15);
-        border-radius: 14px; color: #C3D0C8;
+        border-radius: 14px; color: #E8D6E0;
         font-size: 11px; line-height: 1.7;
     }
     .sidebar-note strong { color: var(--lime); }
@@ -120,14 +122,14 @@ st.markdown(
     h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; color: var(--ink); letter-spacing: -.8px; }
     p, label, .stMarkdown { color: var(--muted); }
     .eyebrow {
-        color: #638348; text-transform: uppercase; font-size: 10px;
+        color: #A45D7D; text-transform: uppercase; font-size: 10px;
         font-weight: 800; letter-spacing: 2.2px;
     }
     .page-heading {
         font: 800 clamp(34px, 4.5vw, 62px)/1.02 Manrope;
         letter-spacing: -3px; color: var(--forest-deep); margin: 8px 0 14px;
     }
-    .page-lead { max-width: 660px; font-size: 15px; line-height: 1.85; color: #68766E; }
+    .page-lead { max-width: 660px; font-size: 15px; line-height: 1.85; color: #786B75; }
     .section-head { margin: 38px 0 17px; }
     .section-head h2 { font: 800 27px Manrope; color: var(--forest-deep); margin: 5px 0; }
     .section-head p { margin: 0; font-size: 13px; }
@@ -141,18 +143,18 @@ st.markdown(
         border-radius: 22px; padding: 27px;
     }
     .surface-green h2, .surface-green h3 { color: white; }
-    .surface-green p { color: #D2E0D7; }
-    .mini-label { color: #78916D; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; }
+    .surface-green p { color: #F0DFE8; }
+    .mini-label { color: #B17A96; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; }
     .big-number { font: 800 32px Manrope; color: var(--forest-deep); margin-top: 7px; }
-    .stat-caption { color: #819087; font-size: 11px; margin-top: 2px; }
+    .stat-caption { color: #8E8089; font-size: 11px; margin-top: 2px; }
     .pill {
         display: inline-block; padding: 7px 11px; margin: 4px 5px 0 0;
         border-radius: 30px; background: var(--lime-soft);
-        color: #46633C; font-size: 10px; font-weight: 700;
+        color: #854D69; font-size: 10px; font-weight: 700;
     }
-    .feature-number { color: #91A78A; font: 800 11px Manrope; letter-spacing: 1px; }
+    .feature-number { color: #B98AA2; font: 800 11px Manrope; letter-spacing: 1px; }
     .feature-title { color: var(--forest-deep); font: 800 18px Manrope; margin: 12px 0 7px; }
-    .feature-copy { color: #758179; font-size: 12px; line-height: 1.75; }
+    .feature-copy { color: #81747D; font-size: 12px; line-height: 1.75; }
     .photo-card {
         border-radius: 20px; overflow: hidden; background: white;
         border: 1px solid var(--line); height: 100%;
@@ -164,48 +166,50 @@ st.markdown(
     .photo-card-copy { padding: 18px; }
     .image-frame {
         width: 100%; overflow: hidden; border-radius: 24px;
-        background: #E8EDE5; border: 1px solid var(--line);
+        background: #F7EAF0; border: 1px solid var(--line);
         aspect-ratio: 4 / 3;
     }
     .hero-photo {
         width: 100%; height: 100%; min-height: 280px;
         max-height: 430px; object-fit: cover;
-        object-position: center 24%; display: block;
+        object-position: center 16%; display: block;
         border-radius: 24px;
         box-shadow: 0 24px 50px rgba(16,45,40,.12);
     }
+    .studio-image { width:100%; height:190px; margin:12px 0 14px; overflow:hidden; border-radius:18px; border:1px solid var(--line); background:#F7EAF0; }
+    .studio-image img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 28%; }
     .content-photo {
         width: 100%; height: 260px; object-fit: cover;
-        object-position: center center; display: block;
+        object-position: center 18%; display: block;
         border-radius: 20px; border: 1px solid var(--line);
     }
     /* Preserve the six stage image layout; only the lead photo avoids face cropping. */
     [data-testid="stImage"] img {
-        width: 100%; height: 320px; object-fit: cover; object-position: center;
+        width: 100%; height: 230px; object-fit: cover; object-position: center 25%;
         border-radius: 24px; border: 1px solid var(--line);
         box-shadow: 0 18px 42px rgba(16,45,40,.10);
     }
     [data-testid="stImage"]:has(img[src*="photo-1522202176988-66273c2fd55f"]) img {
         height: auto; max-height: 460px; object-fit: contain;
-        object-position: center center; background: #E8EDE5;
+        object-position: center center; background: #F7EAF0;
     }
     .project-overview-banner {
         min-height: 235px; border-radius: 24px; overflow: hidden; margin: 22px 0 28px;
         display: flex; align-items: end; padding: 28px;
         background-image: linear-gradient(90deg, rgba(13,39,33,.86), rgba(13,39,33,.18)),
-                          url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85");
+                          url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85");
         background-size: cover; background-position: center 32%;
         box-shadow: 0 18px 42px rgba(16,45,40,.12);
     }
     .project-overview-banner h2 { color: white; font: 800 clamp(24px,3vw,38px) Manrope; margin: 0 0 7px; }
-    .project-overview-banner p { color: #E7F0E8; max-width: 620px; margin: 0; line-height: 1.7; }
+    .project-overview-banner p { color: #F9EDF3; max-width: 620px; margin: 0; line-height: 1.7; }
     .tech-card { overflow: hidden; padding: 0; }
-    .tech-card img { display:block; width:100%; height:145px; object-fit:cover; }
+    .tech-card img { display:block; width:100%; height:170px; object-fit:cover; object-position:center 30%; }
     .tech-card-copy { padding:18px 20px 21px; }
     .feedback-glass-note {
         border: 1px solid rgba(255,255,255,.68); border-radius: 18px; padding: 18px 20px;
         background: linear-gradient(120deg, rgba(255,255,255,.72), rgba(238,245,232,.58)),
-                    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85") center/cover;
+                    url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85") center/cover;
         backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(16,45,40,.07);
     }
     div[data-testid="stForm"]:has(input[aria-label="Your name"]) {
@@ -219,15 +223,15 @@ st.markdown(
         border-color: rgba(189,205,188,.78) !important;
     }
     .footer-visual {
-        margin-top: 44px; min-height: 175px; border-radius: 22px; padding: 27px 30px;
+        width:100%; min-height: 250px; margin-top: 44px; border-radius: 22px; padding: 27px 30px;
         display:flex; flex-direction:column; justify-content:center;
         background-image: linear-gradient(90deg, rgba(12,40,34,.91), rgba(12,40,34,.46)),
-                          url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=85");
-        background-size:cover; background-position:center 38%; color:#EAF2E9;
+                          url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=85");
+        background-size:cover; background-position:center 30%; color:#F8EAF1;
         box-shadow: 0 18px 42px rgba(16,45,40,.12);
     }
     .footer-visual strong { color:white; font:800 22px Manrope; }
-    .footer-visual p { color:#E2EDE4; margin:6px 0 0; font-size:12px; line-height:1.7; }
+    .footer-visual p { color:#F7EAF0; margin:6px 0 0; font-size:12px; line-height:1.7; }
     .hero-stamp {
         display: inline-block; background: var(--lime); color: var(--forest-deep);
         border-radius: 30px; padding: 8px 13px; font-size: 10px;
@@ -237,11 +241,11 @@ st.markdown(
         background: white; border: 1px solid var(--line); border-radius: 16px;
         padding: 17px; min-height: 142px;
     }
-    .workflow-step b { display: block; color: #79916E; font: 800 11px Manrope; }
+    .workflow-step b { display: block; color: #B17A96; font: 800 11px Manrope; }
     .workflow-step strong { display: block; color: var(--forest-deep); margin: 10px 0 5px; font: 800 15px Manrope; }
-    .workflow-step span { color: #7B877F; font-size: 11px; line-height: 1.6; }
+    .workflow-step span { color: #81747D; font-size: 11px; line-height: 1.6; }
     .footer {
-        border-top: 1px solid #DDE5DB; margin-top: 45px; padding: 24px 0 8px;
+        border-top: 1px solid #EBDCE4; margin-top: 45px; padding: 24px 0 8px;
         color: #87928A; font-size: 11px;
     }
     .footer strong { color: var(--forest-deep); font: 800 17px Manrope; }
@@ -259,27 +263,27 @@ st.markdown(
         border-radius: 14px !important;
         padding: 0 19px !important;
         background: rgba(255,255,255,.96) !important;
-        border: 1px solid #D9E3D8 !important;
+        border: 1px solid #EBDCE4 !important;
         box-shadow: 0 7px 22px rgba(23,61,53,.055) !important;
         font-size: 13px !important;
         transition: border-color .2s ease, box-shadow .2s ease;
     }
     [data-testid="stForm"] input:focus {
-        border-color: #8EAF73 !important;
+        border-color: #C58AA5 !important;
         box-shadow: 0 0 0 3px rgba(142,175,115,.13), 0 8px 24px rgba(23,61,53,.06) !important;
     }
     [data-testid="stForm"] button {
         min-height: 46px !important;
         min-width: 54px !important;
         border-radius: 14px !important;
-        background: #173D35 !important;
-        border: 1px solid #173D35 !important;
+        background: #8E526F !important;
+        border: 1px solid #8E526F !important;
         font-size: 19px !important;
         font-weight: 600 !important;
     }
     [data-testid="stForm"] button:hover {
-        background: #24584B !important;
-        border-color: #24584B !important;
+        background: #74445F !important;
+        border-color: #74445F !important;
         transform: translateY(-1px);
     }
     /* Native Streamlit controls */
@@ -290,35 +294,35 @@ st.markdown(
         font-weight: 800 !important; transition: .2s ease;
     }
     .stButton > button:hover, .stFormSubmitButton > button:hover {
-        background: #24584B !important; border-color: #24584B !important;
+        background: #74445F !important; border-color: #74445F !important;
         transform: translateY(-2px);
     }
     .stButton > button[kind="secondary"] {
         background: white !important; color: var(--forest) !important;
     }
     .stTextInput input, .stTextArea textarea, .stSelectbox [data-baseweb="select"] {
-        background: white !important; border: 1px solid #DCE4DA !important;
+        background: white !important; border: 1px solid #EBDCE4 !important;
         border-radius: 12px !important; color: var(--ink) !important;
     }
     .stTextInput input:focus, .stTextArea textarea:focus {
-        border-color: #8EAF73 !important;
+        border-color: #C58AA5 !important;
         box-shadow: 0 0 0 2px rgba(142,175,115,.13) !important;
     }
     [data-testid="stFileUploader"] {
-        background: #FBFCF8; border: 1px dashed #A9BBA2;
+        background: #FFFBFD; border: 1px dashed #D8B9C9;
         border-radius: 16px; padding: 14px;
     }
     [data-testid="stFileUploader"] button {
         background: var(--forest) !important; color: white !important;
         border-radius: 10px !important;
     }
-    .stProgress > div > div > div > div { background: #8EB66A !important; }
+    .stProgress > div > div > div > div { background: #C58AA5 !important; }
     [data-testid="stMetric"] {
         background: white; padding: 15px; border: 1px solid var(--line);
         border-radius: 14px;
     }
     [data-testid="stMetricValue"] { color: var(--forest-deep); font-family: Manrope; }
-    hr { border-color: #DFE6DC !important; }
+    hr { border-color: #EBDCE4 !important; }
     @media (max-width: 900px) {
         .main .block-container { padding: 1rem 1rem 2rem; }
         .hero-photo { min-height: 230px; max-height: 300px; margin-top: 18px; }
@@ -448,9 +452,9 @@ header_brand, search_area = st.columns(
 )
 with header_brand:
     st.markdown(
-        '<div style="padding:5px 0 8px;font:800 22px Manrope;color:#102D28;'
-        'letter-spacing:-.8px">SmartHire <span style="color:#789B5D">AI</span></div>'
-        '<div style="font:600 9px Manrope;letter-spacing:.35px;color:#748078;line-height:1.45">'
+        '<div style="padding:5px 0 8px;font:800 22px Manrope;color:#60384F;'
+        'letter-spacing:-.8px">SmartHire <span style="color:#A45D7D">AI</span></div>'
+        '<div style="font:600 9px Manrope;letter-spacing:.35px;color:#81717B;line-height:1.45">'
         'Intelligent CV &amp; Internship Matching System</div>',
         unsafe_allow_html=True,
     )
@@ -467,7 +471,7 @@ with search_area:
             st.form_submit_button("⌕", use_container_width=True, on_click=search_public_site)
 if st.session_state.get("public_search_message"):
     st.info(st.session_state.public_search_message)
-st.markdown('<div style="height:1px;background:#E1E7DF;margin:2px 0 18px"></div>',
+st.markdown('<div style="height:1px;background:#EBDCE4;margin:2px 0 18px"></div>',
             unsafe_allow_html=True)
 
 # ------------------------- SIDEBAR NAVIGATION -------------------------
@@ -508,7 +512,7 @@ if page == "Overview":
             '<div style="padding:24px 0 8px">'
             '<span class="hero-stamp">✦ CV &amp; INTERNSHIP MATCHING</span>'
             '<div class="page-heading" style="margin-top:20px">Find internships<br>'
-            '<span style="color:#789B5D">that match your skills.</span></div>'
+            '<span style="color:#A45D7D">that match your skills.</span></div>'
             '<p class="page-lead">Upload a student CV, add an internship description and discover '
             'how closely the skills and experience align. SmartHire AI uses machine learning '
             'to show a clear match score, matched skills and skills to strengthen.</p>'
@@ -596,7 +600,7 @@ if page == "Overview":
 # ------------------------- RESUME STUDIO -------------------------
 elif page == "Resume Studio":
     st.markdown('<div class="eyebrow">STUDENT WORKSPACE / 01</div>', unsafe_allow_html=True)
-    st.markdown('<div class="page-heading">CV &amp; Internship <span style="color:#789B5D">Match Studio.</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="page-heading">CV &amp; Internship <span style="color:#A45D7D">Match Studio.</span></div>', unsafe_allow_html=True)
     st.markdown(
         '<p class="page-lead">Upload a student CV and paste the description of the internship you are interested in. '
         'SmartHire AI compares the text, highlights matched skills and shows relevant profile similarities from its CV dataset.</p>',
@@ -614,6 +618,10 @@ elif page == "Resume Studio":
                 '<p style="font-size:12px">Accepted formats: PDF, DOCX and TXT.</p></div>',
                 unsafe_allow_html=True,
             )
+            st.markdown(
+                f'<div class="studio-image"><img src="{UPLOAD_CV_IMAGE}" alt="Student preparing a CV document"></div>',
+                unsafe_allow_html=True,
+            )
             uploaded_file = st.file_uploader(
                 "Choose student CV",
                 type=["pdf", "docx", "txt"],
@@ -626,6 +634,10 @@ elif page == "Resume Studio":
                 '<div class="surface"><div class="mini-label">STEP 02 / TARGET INTERNSHIP</div>'
                 '<h3 style="margin:8px 0">Add internship details</h3>'
                 '<p style="font-size:12px">Include the internship role, responsibilities, eligibility and required skills.</p></div>',
+                unsafe_allow_html=True,
+            )
+            st.markdown(
+                f'<div class="studio-image"><img src="{INTERNSHIP_IMAGE}" alt="Professional internship discussion"></div>',
                 unsafe_allow_html=True,
             )
             job_description = st.text_area(
@@ -660,7 +672,7 @@ elif page == "Resume Studio":
                             result_a, result_b = st.columns([0.72, 1.28], gap="large")
                             with result_a:
                                 st.markdown(
-                                    f'<div class="surface-green"><div class="mini-label" style="color:#C9F27A">TEXT SIMILARITY</div>'
+                                    f'<div class="surface-green"><div class="mini-label" style="color:#F3D7E3">TEXT SIMILARITY</div>'
                                     f'<div style="font:800 54px Manrope;color:white;margin:12px 0">{similarity_percent}%</div>'
                                     f'<p>Similarity between your uploaded CV and the internship description you provided.</p></div>',
                                     unsafe_allow_html=True,
@@ -720,7 +732,7 @@ elif page == "Resume Studio":
 # ------------------------- HOW IT WORKS -------------------------
 elif page == "How It Works":
     st.markdown('<div class="eyebrow">METHOD / 02</div>', unsafe_allow_html=True)
-    st.markdown('<div class="page-heading">Behind the <span style="color:#789B5D">match.</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="page-heading">Behind the <span style="color:#A45D7D">match.</span></div>', unsafe_allow_html=True)
     st.markdown(
         '<p class="page-lead">See how SmartHire AI processes a student CV and a target internship description '
         'to produce a text-based match score and skill comparison.</p>',
@@ -729,7 +741,7 @@ elif page == "How It Works":
     # Render through Streamlit's image component instead of a raw HTML img tag.
     # This is more reliable on Streamlit Cloud and avoids a broken-image placeholder.
     st.image(
-        ABOUT_IMAGE,
+        HOW_WORKS_IMAGE,
         use_container_width=True,
         output_format="auto",
     )
@@ -770,7 +782,7 @@ elif page == "How It Works":
 # ------------------------- PROJECT DETAILS -------------------------
 elif page == "Project Details":
     st.markdown('<div class="eyebrow">ABOUT SMART HIRE AI / PROJECT INFORMATION</div>', unsafe_allow_html=True)
-    st.markdown('<div class="page-heading">Built for clearer <span style="color:#789B5D">decisions.</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="page-heading">Built for clearer <span style="color:#A45D7D">decisions.</span></div>', unsafe_allow_html=True)
     st.markdown(
         '<p class="page-lead">SmartHire AI – Intelligent CV &amp; Internship Matching System is an academic machine-learning project that helps students compare their CV content with internship requirements and understand their skill alignment.'
         '</p>',
@@ -819,8 +831,8 @@ elif page == "Project Details":
     with feedback_left:
         st.markdown(
             '<div class="feedback-glass-note"><div class="mini-label">SHARE YOUR THOUGHTS</div>'
-            '<h3 style="color:#173D35;margin:9px 0">Your feedback helps shape the next version.</h3>'
-            '<p style="font-size:12px;line-height:1.8;color:#52645A">This is a demonstration form. '
+            '<h3 style="color:#8E526F;margin:9px 0">Your feedback helps shape the next version.</h3>'
+            '<p style="font-size:12px;line-height:1.8;color:#725B69">This is a demonstration form. '
             'It checks the fields and shows a confirmation message, but does not send or store submissions.</p>'
             '</div>', unsafe_allow_html=True,
         )
