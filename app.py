@@ -29,7 +29,7 @@ MATRIX_FILE = "SmartHire_TFIDF_Matrix.pkl"
 
 # Fresh professional photography references
 HERO_IMAGE = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1500&q=85"
-ANALYSIS_IMAGE = "https://share.google/mZuxDbwqWtUTshqad"
+ANALYSIS_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
 ABOUT_IMAGE = "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85"
 
 # ------------------------- DESIGN SYSTEM -------------------------
@@ -173,7 +173,11 @@ st.markdown(
         object-position: center center; display: block;
         border-radius: 20px; border: 1px solid var(--line);
     }
-    [data-testid="stImage"] img { object-fit: cover; object-position: center; }
+    [data-testid="stImage"] img {
+        width: 100%; height: 320px; object-fit: cover; object-position: center;
+        border-radius: 24px; border: 1px solid var(--line);
+        box-shadow: 0 18px 42px rgba(16,45,40,.10);
+    }
     .hero-stamp {
         display: inline-block; background: var(--lime); color: var(--forest-deep);
         border-radius: 30px; padding: 8px 13px; font-size: 10px;
@@ -671,27 +675,35 @@ elif page == "How It Works":
         'to produce a text-based match score and skill comparison.</p>',
         unsafe_allow_html=True,
     )
-    st.markdown(
-        f'<div class="image-frame" style="margin-top:22px;aspect-ratio:16/7;max-height:320px">'
-        f'<img class="hero-photo" style="min-height:0;max-height:none" src="{ANALYSIS_IMAGE}" '
-        'alt="Professionals discussing candidate and career opportunities"></div>',
-        unsafe_allow_html=True,
+    # Render through Streamlit's image component instead of a raw HTML img tag.
+    # This is more reliable on Streamlit Cloud and avoids a broken-image placeholder.
+    st.image(
+        ANALYSIS_IMAGE,
+        use_container_width=True,
+        output_format="auto",
     )
     method_items = [
-        ("01", "Document extraction", "Reads text from supported PDF, DOCX and TXT files."),
-        ("02", "Text cleaning", "Converts text to lowercase, removes unsupported characters and normalizes whitespace."),
-        ("03", "TF-IDF vectorization", "Transforms resume and job-description text into numerical feature vectors using the saved vectorizer."),
-        ("04", "Cosine similarity", "Computes similarity between the resume vector and job-description vector."),
-        ("05", "Skills comparison", "Checks a predefined list of skills against the resume and job description."),
-        ("06", "Dataset profile search", "Compares the resume vector with the stored TF-IDF matrix and returns the closest records."),
+        ("01", "Document extraction", "Reads text from supported PDF, DOCX and TXT files.",
+         "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85"),
+        ("02", "Text cleaning", "Converts text to lowercase, removes unsupported characters and normalizes whitespace.",
+         "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1000&q=85"),
+        ("03", "TF-IDF vectorization", "Transforms resume and job-description text into numerical feature vectors using the saved vectorizer.",
+         "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85"),
+        ("04", "Cosine similarity", "Computes similarity between the resume vector and job-description vector.",
+         "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85"),
+        ("05", "Skills comparison", "Checks a predefined list of skills against the resume and job description.",
+         "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"),
+        ("06", "Dataset profile search", "Compares the resume vector with the stored TF-IDF matrix and returns the closest records.",
+         "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85"),
     ]
     section_heading("MODEL PIPELINE", "Six stages of the analysis")
     for start in range(0, len(method_items), 2):
         cols = st.columns(2, gap="medium")
-        for col, (number, title, copy) in zip(cols, method_items[start:start + 2]):
+        for col, (number, title, copy, image_url) in zip(cols, method_items[start:start + 2]):
             with col:
+                st.image(image_url, use_container_width=True)
                 st.markdown(
-                    f'<div class="surface" style="margin-bottom:14px;min-height:145px">'
+                    f'<div class="surface" style="margin-bottom:18px;min-height:145px">'
                     f'<div class="feature-number">STAGE {number}</div>'
                     f'<div class="feature-title">{title}</div>'
                     f'<div class="feature-copy">{copy}</div></div>',
