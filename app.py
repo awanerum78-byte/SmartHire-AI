@@ -330,6 +330,69 @@ st.markdown(
         .content-photo { height: 220px; }
         .page-heading { letter-spacing: -1.8px; }
     }
+
+    /* ===== COMPLETE VISUAL REDESIGN: editorial career-tech workspace ===== */
+    :root {
+        --forest: #A85F83;
+        --forest-deep: #42283D;
+        --lime: #F2D8E5;
+        --lime-soft: #F9EAF1;
+        --paper: #FBF7FA;
+        --white: #FFFFFF;
+        --ink: #302633;
+        --muted: #786B78;
+        --line: #E9DCE5;
+        --orange: #C58AA5;
+    }
+    .stApp {
+        background: #FBF7FA;
+        background-image: radial-gradient(ellipse at 78% 0%, rgba(226,185,207,.24), transparent 30%),
+                          linear-gradient(180deg,#FCF8FB 0%,#F8F2F7 100%);
+    }
+    .main .block-container { max-width: 1440px; padding: 1.15rem 2.7rem 4rem; }
+    [data-testid="stHeader"] { background: rgba(251,247,250,.92); }
+    section[data-testid="stSidebar"] { background: #40283B; border-right: 1px solid rgba(255,255,255,.08); }
+    section[data-testid="stSidebar"] > div { padding: 1.6rem 1.1rem; }
+    .side-brand { padding: 12px 10px 30px; margin-bottom: 28px; }
+    .side-mark { width:48px;height:48px;border-radius:16px;background:#F3DCE7;color:#54354A;font-size:16px;box-shadow:0 8px 22px rgba(0,0,0,.12); }
+    .side-name { font-size:24px; letter-spacing:-1.1px; }
+    .side-caption,.side-label { color:#DABBCB; }
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label { padding:11px 12px;border-radius:12px;font-size:13px;transition:all .18s ease; }
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background:rgba(255,255,255,.09); }
+    .sidebar-note { background:rgba(255,255,255,.07); border-radius:16px; padding:17px; line-height:1.85; }
+    .page-heading { font-size:clamp(38px,5vw,68px); line-height:1.01; letter-spacing:-3.5px; color:#42283D; }
+    .page-lead { max-width:720px;font-size:15px;line-height:1.9;color:#786B78; }
+    .eyebrow { color:#A85F83; letter-spacing:2.5px; }
+    .section-head { margin:48px 0 20px; }
+    .section-head h2 { font-size:30px;letter-spacing:-1.2px;color:#42283D; }
+    .surface { background:rgba(255,255,255,.92); border:1px solid #E9DCE5;border-radius:24px;padding:25px;box-shadow:0 14px 38px rgba(73,42,64,.065); }
+    .surface-green { background:linear-gradient(135deg,#56364D,#A85F83);border-radius:24px;padding:29px;box-shadow:0 18px 42px rgba(91,48,75,.16); }
+    .big-number { font-size:38px;color:#56364D;letter-spacing:-1.4px; }
+    .photo-card { border-radius:24px;box-shadow:0 14px 36px rgba(73,42,64,.07); }
+    .photo-card img { height:210px; }
+    .image-frame { border-radius:28px;box-shadow:0 18px 48px rgba(73,42,64,.12); }
+    .hero-photo { border-radius:28px; }
+    .hero-stamp { background:#F2D8E5;color:#56364D;padding:9px 15px;letter-spacing:1.4px; }
+    .workflow-step { border-radius:19px;padding:20px;min-height:160px;box-shadow:0 9px 24px rgba(73,42,64,.045); }
+    .workflow-step strong { font-size:16px; }
+    .tech-card { border-radius:23px;box-shadow:0 12px 30px rgba(73,42,64,.06); }
+    .tech-card img { height:185px; }
+    .project-overview-banner { min-height:285px;border-radius:28px;padding:36px;background-position:center 38%; }
+    .project-overview-banner h2 { font-size:clamp(28px,3.5vw,44px);letter-spacing:-1.4px; }
+    .feedback-glass-note { border-radius:24px;padding:25px;background:linear-gradient(120deg,rgba(255,255,255,.86),rgba(249,234,241,.78)),url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85") center/cover; }
+    .footer-visual { min-height:290px;border-radius:28px;padding:38px;background-position:center 34%; }
+    .footer-visual strong { font-size:28px; }
+    .stButton > button,.stFormSubmitButton > button { border-radius:14px!important;min-height:49px;background:#A85F83!important;border-color:#A85F83!important;box-shadow:0 8px 20px rgba(168,95,131,.17); }
+    .stButton > button:hover,.stFormSubmitButton > button:hover { background:#874969!important;border-color:#874969!important; }
+    .stTextInput input,.stTextArea textarea,.stSelectbox [data-baseweb="select"] { border-radius:14px!important;padding:12px!important;background:#fff!important;border-color:#E6D6E0!important; }
+    [data-testid="stFileUploader"] { border:1.5px dashed #C98EAC;border-radius:20px;background:#FFF9FC;padding:18px; }
+    [data-testid="stMetric"] { border-radius:18px;padding:19px;background:#fff;border:1px solid #E9DCE5;box-shadow:0 8px 22px rgba(73,42,64,.04); }
+    [data-testid="stMetricValue"] { color:#56364D; }
+    [data-testid="stImage"] img { border-radius:22px;box-shadow:0 12px 30px rgba(73,42,64,.08); }
+    .studio-image { height:205px;border-radius:20px; }
+    .studio-image img { object-position:center 35%; }
+    @media(max-width:900px){.main .block-container{padding:1rem 1rem 2.5rem}.page-heading{letter-spacing:-2px}.section-head h2{font-size:25px}.project-overview-banner{padding:24px;min-height:230px}.footer-visual{padding:25px;min-height:230px}}
+
     </style>
     """,
     unsafe_allow_html=True,
@@ -563,17 +626,18 @@ if page == "Overview":
                     "Understand how a student CV compares with the requirements of a target internship.")
     feature_cols = st.columns(3, gap="medium")
     feature_data = [
-        ("01", "Student CV analysis", "Extract readable education, experience and skills text from PDF, DOCX and TXT CVs.", "CV REVIEW"),
-        ("02", "Internship alignment", "Compare the CV with a target internship description using TF-IDF and cosine similarity.", "MATCH SCORE"),
-        ("03", "Skill gap insights", "See listed skills found in the CV and requirements that may need further development.", "SKILL REVIEW"),
+        ("01", "Student CV analysis", "Extract readable education, experience and skills text from PDF, DOCX and TXT CVs.", "CV REVIEW", "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85"),
+        ("02", "Internship alignment", "Compare the CV with a target internship description using TF-IDF and cosine similarity.", "MATCH SCORE", "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85"),
+        ("03", "Skill gap insights", "See listed skills found in the CV and requirements that may need further development.", "SKILL REVIEW", "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85"),
     ]
-    for col, (num, title, copy, tag) in zip(feature_cols, feature_data):
+    for col, (num, title, copy, tag, image_url) in zip(feature_cols, feature_data):
         with col:
             st.markdown(
-                f'<div class="surface" style="min-height:210px">'
-                f'<div class="feature-number">{num} / {tag}</div>'
+                f'<div class="surface" style="min-height:340px;padding:0;overflow:hidden">'
+                f'<img src="{image_url}" alt="{title}" style="width:100%;height:170px;object-fit:cover;display:block">'
+                f'<div style="padding:21px"><div class="feature-number">{num} / {tag}</div>'
                 f'<div class="feature-title">{title}</div>'
-                f'<div class="feature-copy">{copy}</div></div>',
+                f'<div class="feature-copy">{copy}</div></div></div>',
                 unsafe_allow_html=True,
             )
 
